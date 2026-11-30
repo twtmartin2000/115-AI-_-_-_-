@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI小達人冒險教室｜115年第四次初級AI應用規劃師（第一科）全50題圖解教材</title>
+  <!-- 載入可愛圓體與易讀中文字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFBF2',
+            strawberry: '#FF8FA3',
+            strawberryLight: '#FFE5EC',
+            mint: '#52B788',
+            mintLight: '#D8F3DC',
+            butter: '#FFF3B0',
+            butterDark: '#E9C46A',
+            sky: '#BDE0FE',
+            skyDark: '#4895EF',
+            lavender: '#E0C3FC',
+            lavenderDark: '#9D4EDD',
+            cocoa: '#4A3B32',
+            cocoaLight: '#7A685D'
+          },
+          fontFamily: {
+            cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', '"Zen Maru Gothic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 可愛繪本點點背景 */
+    body {
+      background-color: #FFFBF2;
+      background-image: radial-gradient(#FFE5EC 2px, transparent 2px), radial-gradient(#BDE0FE 2px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: #4A3B32;
+      font-family: 'Noto Sans TC', 'Zen Maru Gothic', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* 微立體軟糖感按鈕效果 */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(74, 59, 50, 0.18) !important;
+    }
+
+    /* 小機器人輕輕漂浮動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    /* 卡片與彈窗出現動畫 */
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(-90px) rotate(360deg) scale(0.4); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.5rem;
+      animation: confettiFall 0.9s ease-out forwards;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFBF2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF8FA3;
+      border-radius: 9999px;
+      border: 2px solid #FFFBF2;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- 極簡頂部導覽列（高度 <= 60px、單行、不設 sticky 絕不遮擋題目） -->
+  <header class="w-full border-b-2 border-strawberryLight bg-white/90 backdrop-blur">
+    <div class="max-w-[860px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- 左側品牌小標題 -->
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xl sm:text-2xl flex-shrink-0">🎈</span>
+        <div class="leading-tight truncate">
+          <h1 class="font-cute font-black text-sm sm:text-base text-cocoa truncate">AI 小達人冒險教室</h1>
+          <p class="hidden sm:block text-[11px] font-bold text-cocoaLight truncate">115年第四次初級 AI 應用規劃師・第一科</p>
+        </div>
+      </div>
+
+      <!-- 右側小巧功能組：模式切換 + 題目選單與篩選 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <!-- 雙模式膠囊切換 -->
+        <div class="flex bg-cream p-1 rounded-xl border-2 border-sky/70 gap-1">
+          <button id="btnModeStudy" onclick="setMode('study')" class="btn-3d px-2.5 sm:px-3 py-1 rounded-lg font-cute font-bold text-xs sm:text-sm transition-all">
+            📖 <span class="hidden xs:inline">教材</span><span class="hidden md:inline">模式</span>
+          </button>
+          <button id="btnModeQuiz" onclick="setMode('quiz')" class="btn-3d px-2.5 sm:px-3 py-1 rounded-lg font-cute font-bold text-xs sm:text-sm transition-all">
+            🎮 <span class="hidden xs:inline">測驗</span><span class="hidden md:inline">模式</span>
+          </button>
+        </div>
+
+        <!-- 收納式題目選單與篩選彈窗按鈕 -->
+        <button onclick="openMenuModal()" class="btn-3d px-3 py-1.5 rounded-xl bg-butter hover:bg-butter/85 border-2 border-butterDark text-cocoa font-cute font-black text-xs sm:text-sm shadow-[0_3px_0_#E9C46A] flex items-center gap-1">
+          <span>🗺️</span>
+          <span>題目選單</span>
+          <span class="hidden sm:inline">與篩選</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主閱讀區（一題一頁、置中 860px、留白充足） -->
+  <main class="max-w-[860px] mx-auto px-3 sm:px-5 pt-4 sm:pt-6">
+
+    <!-- 篩選狀態提示條（僅在有套用章節篩選或關鍵字搜尋時出現） -->
+    <div id="activeFilterBar" class="hidden mb-4 bg-sky/35 border-2 border-skyDark/60 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-cocoa animate-pop">
+      <div class="flex items-center gap-2">
+        <span>🔍</span>
+        <span id="activeFilterText">目前篩選：全部（共 50 題）</span>
+      </div>
+      <button onclick="resetFilters()" class="btn-3d px-3 py-1 rounded-xl bg-white border border-skyDark text-cocoa hover:bg-strawberryLight hover:border-strawberry text-xs font-black">
+        ✕ 清除篩選
+      </button>
+    </div>
+
+    <!-- 單題繪本卡片容器 -->
+    <div id="singleQuestionStage">
+      <!-- 由 JS 渲染目前這一題 -->
+    </div>
+
+    <!-- 查無資料提示 -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-[2rem] border-4 border-dashed border-strawberry/50 shadow-sm">
+      <div class="text-5xl mb-3">🔍💭</div>
+      <h3 class="font-cute text-xl font-black text-cocoa">找不到符合條件的題目耶！</h3>
+      <p class="text-sm text-cocoaLight mt-1.5">換個關鍵字試試看，或是清除篩選回到全部 50 題喔～</p>
+      <button onclick="resetFilters()" class="btn-3d mt-5 px-6 py-2.5 rounded-2xl bg-strawberry text-white font-cute font-black shadow-[0_4px_0_#D8647B]">
+        🌈 回到全部 50 題
+      </button>
+    </div>
+  </main>
+
+  <!-- 收納式「題目選單與篩選」彈窗（Modal） -->
+  <div id="menuModal" class="hidden fixed inset-0 z-50 bg-cocoa/45 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="handleModalBackdropClick(event)">
+    <div class="bg-cream rounded-[2rem] border-4 border-sky shadow-[0_10px_0_#90C2F7] w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden animate-pop" onclick="event.stopPropagation()">
+      <!-- 彈窗頂部 -->
+      <div class="bg-white px-5 py-3.5 border-b-2 border-sky/50 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗺️</span>
+          <div>
+            <h2 class="font-cute font-black text-lg text-cocoa leading-tight">題目選單與篩選工具箱</h2>
+            <p class="text-xs font-bold text-cocoaLight">快速搜尋、切換章節，或直接傳送到 1~50 任一題</p>
+          </div>
+        </div>
+        <button onclick="closeMenuModal()" class="btn-3d w-9 h-9 rounded-full bg-strawberryLight hover:bg-strawberry text-cocoa hover:text-white font-black text-base border-2 border-strawberry flex items-center justify-center" aria-label="關閉選單">
+          ✕
+        </button>
+      </div>
+
+      <!-- 彈窗可捲動內容 -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- 1. 關鍵字搜尋 -->
+        <div>
+          <label class="block text-xs font-black text-cocoaLight mb-1.5">🔍 關鍵字或題號搜尋</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base">🔎</span>
+            <input id="modalSearchInput" type="text" oninput="handleSearchInput()" placeholder="輸入題號（如 15）或關鍵字（如 RAG、混淆矩陣、過擬合）..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border-2 border-lavender focus:border-lavenderDark focus:outline-none text-sm font-medium text-cocoa placeholder-cocoaLight/70" />
+            <button id="modalClearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-cocoaLight hover:text-strawberry font-black text-sm">✕</button>
+          </div>
+        </div>
+
+        <!-- 2. 章節分類篩選 -->
+        <div>
+          <label class="block text-xs font-black text-cocoaLight mb-2">🏷️ 依章節篩選題目</label>
+          <div id="modalCategoryFilters" class="flex flex-wrap gap-2">
+            <!-- 由 JS 動態產生 -->
+          </div>
+        </div>
+
+        <!-- 3. 1~50 題號傳送門 -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-black text-cocoaLight">🚀 1~50 題號傳送門（點選立即跳轉）</label>
+            <div class="flex items-center gap-2.5 text-[11px] font-bold text-cocoaLight">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-white border border-gray-300 inline-block"></span> 未讀</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-mintLight border border-mint inline-block"></span> 已學會/答對 ⭐</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-strawberryLight border border-strawberry inline-block"></span> 待複習 ❓</span>
+            </div>
+          </div>
+          <div id="modalJumpGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2 bg-white p-3 rounded-2xl border-2 border-sky/40">
+            <!-- 由 JS 動態產生 1~50 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 彈窗底部 -->
+      <div class="bg-white px-5 py-3 border-t-2 border-sky/50 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="openResetModal()" class="btn-3d text-xs font-bold text-cocoaLight hover:text-strawberry bg-cream px-3.5 py-2 rounded-xl border-2 border-gray-200 hover:border-strawberry">
+          🔄 重設學習進度
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="modalMatchCount" class="text-xs font-bold text-cocoaLight">符合 50 題</span>
+          <button onclick="closeMenuModal()" class="btn-3d px-5 py-2 rounded-xl bg-mint text-white font-cute font-black text-sm shadow-[0_3px_0_#3A8D66]">
+            ✨ 完成並閱讀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自訂重設確認視窗（絕不使用原生 confirm/alert） -->
+  <div id="resetModal" class="hidden fixed inset-0 z-[60] bg-cocoa/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-strawberry shadow-[0_8px_0_#FF8FA3] max-w-sm w-full p-6 text-center animate-pop">
+      <div class="text-4xl mb-2">🧹✨</div>
+      <h3 class="font-cute text-xl font-black text-cocoa">要重設所有學習進度嗎？</h3>
+      <p class="text-sm text-cocoaLight mt-2">這會把你目前收集的星星和答題紀錄歸零，讓你從頭重新冒險喔！</p>
+      <div class="mt-5 flex gap-3 justify-center">
+        <button onclick="closeResetModal()" class="btn-3d flex-1 py-2.5 rounded-2xl bg-gray-100 text-cocoa font-bold border-2 border-gray-300 shadow-[0_3px_0_#D1D5DB]">
+          先不要
+        </button>
+        <button onclick="confirmReset()" class="btn-3d flex-1 py-2.5 rounded-2xl bg-strawberry text-white font-bold border-2 border-strawberry shadow-[0_3px_0_#D8647B]">
+          確定重設！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 可愛提示 Toast -->
+  <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-cocoa text-white px-5 py-2.5 rounded-full font-bold text-sm shadow-lg animate-pop whitespace-nowrap">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 完整 50 題資料庫：《115年第四次初級AI應用規劃師－第一科：人工智慧基礎概論》
+    // 每題均包含：題號、章節、概念標籤、完整題目、官方答案、小學生秒懂比喻、
+    // 以及 (A)(B)(C)(D) 四個選項的逐一白話解析！
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', label: '🌈 全部 50 題', color: 'bg-strawberryLight border-strawberry' },
+      { id: 'ai_basics', label: '🤖 AI 基礎與治理', color: 'bg-sky/40 border-skyDark' },
+      { id: 'data_privacy', label: '🗂️ 資料處理與隱私', color: 'bg-butter border-butterDark' },
+      { id: 'ml_eval', label: '🧠 機器學習與評估', color: 'bg-mintLight border-mint' },
+      { id: 'xai', label: '🔍 AI 可解釋性', color: 'bg-lavender/60 border-lavenderDark' },
+      { id: 'genai_llm', label: '✨ 生成式 AI 與大語言模型', color: 'bg-strawberryLight border-strawberry' }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        category: 'ai_basics',
+        tag: '混合式 AI',
+        question: '某銀行的交易風險系統先利用歷史資料建立模型，判斷每筆交易的異常風險，再依「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級。依系統採用的方法判斷，下列何者最適切？',
+        answer: 'D',
+        analogy: '就像班長檢查大家有沒有帶齊學用品：他先靠「平常的觀察經驗」猜誰可能忘記帶（資料學習），再加上老師規定「沒寫聯絡簿就扣分」的硬性校規（人工規則），把兩種方法合在一起用，就是「混合式」喔！',
+        options: [
+          { key: 'A', text: '僅屬規則式AI (Rule-based AI)，因為最終結果須經人工規則調整', reason: '不對喔！「僅屬」代表只有一種方法，但題目裡系統明明有先用「歷史資料建立模型」，不是只有人工規則，就像做珍珠奶茶不能說它「只有茶沒有珍珠」一樣。' },
+          { key: 'B', text: '僅屬資料驅動AI (Data-driven AI)，因為初始風險由模型進行判斷', reason: '也不對喔！系統最後還有套用「高風險地區」等人工寫死的規則，不能忽略後半段，所以說「僅屬」資料驅動就少算了一半！' },
+          { key: 'C', text: '屬於生成式AI (Generative AI)，根據交易資料產生新的風險等級', reason: '錯囉！生成式 AI 是像畫畫小天才或寫作文機器人，會創作全新的圖片或文章；這裡只是「判斷」風險高或低，就像老師批改考卷打分數，不是創作新作品。' },
+          { key: 'D', text: '屬於混合式AI (Hybrid AI)，結合資料學習與人工設定規則', reason: '答對啦！系統同時結合了「從歷史資料學出來的模型」＋「人類設定的規則」，強強聯手，正是標準的混合式 AI（Hybrid AI）！' }
+        ]
+      },
+      {
+        id: 2,
+        category: 'ai_basics',
+        tag: 'AI 四大任務類型',
+        question: '某保險公司規劃在理賠流程導入四項AI應用功能：甲依車損影像判定案件應歸入輕微、中度或重大損害；乙根據已結案案件預測新案件可能發生的修復費用；丙在未預先設定案件類型的情況下，依案件特徵找出具有相似性的案件集合；丁根據案件內容自動產出理賠摘要。下列各功能與主要AI任務類型的配對，何者最適當？',
+        answer: 'B',
+        analogy: '想像你在整理玩具箱：甲是把玩具分進「小、中、大」三個貼好標籤的箱子（分類）；乙是猜這台玩具車值多少錢（迴歸，猜數字）；丙是沒有箱子標籤，自己把長得像的玩具湊成一堆（分群）；丁是自己寫一篇玩具介紹文（生成）！',
+        options: [
+          { key: 'A', text: '甲為分群、乙為分類、丙為迴歸、丁為生成', reason: '配對亂掉囉！甲已經先說好是「輕微、中度、重大」三種固定類別，所以是分類不是分群；乙要猜的是「多少錢（數字）」，應該是迴歸才對。' },
+          { key: 'B', text: '甲為分類(Classification)、乙為迴歸(Regression)、丙為分群(Clustering)、丁為生成(Generation)', reason: '完全正確！貼固定標籤＝分類、預測連續金額＝迴歸、沒先給標籤自己找相似群組＝分群、自動寫出摘要文字＝生成，四個全中！' },
+          { key: 'C', text: '甲為迴歸、乙為分群、丙為生成、丁為分類', reason: '這組全部錯位了！例如丁是「產出理賠摘要文字」，這是在寫新文字，屬於「生成」，而不是分類喔。' },
+          { key: 'D', text: '甲為分類、乙為生成、丙為迴歸、丁為分群', reason: '甲對了，但後面三個都錯囉！乙是預測修車費用（數字），是迴歸不是生成；丁寫摘要才是生成。' }
+        ]
+      },
+      {
+        id: 3,
+        category: 'ai_basics',
+        tag: 'AI 治理透明度',
+        question: '某保險公司導入AI系統協助理賠案件分流，並規劃相關治理措施。為使受系統影響的保戶能適當理解AI在理賠流程中所扮演的角色，下列何種做法最符合AI治理中的「透明度」原則？',
+        answer: 'A',
+        analogy: '就像去買飲料時，老闆大方貼出「透明成分表」，告訴你這杯奶茶怎麼做的、加了什麼料、對牛奶過敏的人不能喝，讓你清清楚楚知道發生什麼事，這就是「透明度」！',
+        options: [
+          { key: 'A', text: '告知保戶AI參與分流的方式、使用目的及系統適用限制', reason: '答對啦！透明度的核心就是「誠實說清楚、講明白」，讓保戶知道 AI 在哪裡幫忙、為什麼用它、以及它有哪些做不到的限制。' },
+          { key: 'B', text: '控管保戶資料的使用範圍、存取權限及資料保存期間', reason: '這比較像是把日記本鎖在抽屜裡不讓別人偷看，屬於「隱私與資料安全」原則，不是透明度喔！' },
+          { key: 'C', text: '定期檢視不同保戶群體的分流結果是否存在不合理差異', reason: '這是在檢查老師有沒有偏心某個同學，屬於「公平性（Fairness）」原則，而不是透明度。' },
+          { key: 'D', text: '建立系統異常處理程序，並由專責人員追蹤改善', reason: '這是系統壞掉時找誰來修理、誰要負責，屬於「當責性（Accountability）與可靠性」，不是透明度喔！' }
+        ]
+      },
+      {
+        id: 4,
+        category: 'ai_basics',
+        tag: '人工智慧基本法',
+        question: '某AI產品經中央目的事業主管機關會商數位發展部評估其應用具較高風險。依現行《人工智慧基本法》的直接明文要求，該產品提供者應採取下列哪一項措施？',
+        answer: 'D',
+        analogy: '就像你買了一組「高難度科學實驗玩具」，法律直接規定盒子外面一定要貼上大大的「警語貼紙」提醒小朋友小心使用，讓大家先知道風險在哪裡！',
+        options: [
+          { key: 'A', text: '應於提供使用前完成第三方風險評估，並定期辦理重新驗證', reason: '《人工智慧基本法》是基本原則性的法律，並沒有直接硬性寫死所有高風險產品都要強制「第三方驗證並定期重驗」，那是各行各業未來細部規範才可能訂的。' },
+          { key: 'B', text: '應於產品上市前取得目的事業主管機關許可，並定期申請展延', reason: '基本法強調鼓勵創新與風險分級管理，沒有直接規定高風險 AI 一律要「先申請許可證還要定期展延」，否則大家做新產品會卡太久喔。' },
+          { key: 'C', text: '應於提供使用前向主管機關登錄，並揭露模型主要技術資訊', reason: '模型的核心技術可能是公司的商業秘密（像可樂的秘密配方），基本法並沒有直接要求一定要登錄並公開主要技術資訊。' },
+          { key: 'D', text: '應依其風險程度，明確標示相關注意事項或警語', reason: '答對了！依我國《人工智慧基本法》明文規定，經評估具較高風險的 AI 應用，應依風險程度明確標示注意事項或警語，保護使用者權益！' }
+        ]
+      },
+      {
+        id: 5,
+        category: 'ai_basics',
+        tag: '資料偏差與代表性',
+        question: '某電商以近期購物紀錄訓練商品推薦模型。訓練資料中，折扣商品交易占全部交易的80%，但該類商品在全年一般交易中僅佔約30%。模型完成後，電商未調整訓練資料或模型，即將其用於全年商品推薦。下列何種結果最能反映上述資料特性對模型造成的影響？',
+        answer: 'B',
+        analogy: '如果你只在「大特價跳樓拍賣週」觀察大家買什麼，你會以為大家平常每天都只愛買特價品！結果平常日你一直推薦特價品，客人就會覺得：「奇怪，我今天想買正常的新品耶！」',
+        options: [
+          { key: 'A', text: '新會員歷史互動資料不足，使模型難以掌握其個別消費偏好', reason: '這是「冷啟動（Cold Start）」問題，就像剛轉學來的新同學大家還不認識他；但題目講的是「折扣商品比例太高」，跟新舊會員無關喔。' },
+          { key: 'B', text: '模型偏重折扣商品的消費模式，使平日推薦與實際需求有落差', reason: '答對啦！訓練資料裡 80% 都是折扣品，跟平常只有 30% 差太多（資料分佈偏移），模型學歪了，平日就會過度推薦折扣商品，跟客人真正想買的不合！' },
+          { key: 'C', text: '高互動商品持續取得較多曝光，使低互動商品較難進入推薦結果', reason: '這是「人氣偏差（馬太效應）」，就像熱門的盪鞦韆大家一直排隊，冷門的蹺蹺板沒人玩；題目強調的是「折扣商品在訓練資料佔比過高」，不是熱門冷門的問題。' },
+          { key: 'D', text: '模型反覆推薦特徵相近商品，使推薦結果涵蓋的商品類型較有限', reason: '這是推薦結果「多樣性不足」（例如買了一雙球鞋就一直推薦十雙長得一樣的球鞋），和題目說的「特價期資料佔 80% 導致平日失準」不是同一件事。' }
+        ]
+      },
+      {
+        id: 6,
+        category: 'ai_basics',
+        tag: '人類監督迴圈',
+        question: '某物流中心採用兩套AI系統：甲系統提出無人搬運車的新行駛路線後，須經管理員確認始得執行；乙系統可自行調整行駛路線，管理員平時監看其運作，必要時得介入停止。甲、乙系統分別最符合下列何種監督方式？',
+        answer: 'A',
+        analogy: '甲系統像小朋友過馬路前，每一步都要牽著媽媽的手、媽媽點頭才能走，媽媽就在流程裡面（人在迴圈內）；乙系統像小朋友自己騎腳踏車，爸爸在旁邊看著，快撞到牆時才衝上去煞車（人在迴圈上）！',
+        options: [
+          { key: 'A', text: '甲為人在迴圈內(Human-in-the-loop)；乙為人在迴圈上(Human-on-the-loop)', reason: '完全正確！甲必須等人類「點頭同意」才能執行＝人在迴圈內（HITL）；乙自己跑、人類在旁邊「監看並隨時可喊停」＝人在迴圈上（HOTL）！' },
+          { key: 'B', text: '甲為人在迴圈內；乙為人在迴圈內', reason: '乙錯囉！乙系統可以「自行調整路線」，不用每次都等管理員按確定，所以管理員不在決策迴圈裡面。' },
+          { key: 'C', text: '甲為人在迴圈內；乙為AI自動迴圈外(AI-Auto-loop)', reason: '「AI-Auto-loop」不是標準的人類監督專有名詞喔，標準說法是「人在迴圈上（Human-on-the-loop）」。' },
+          { key: 'D', text: '甲為人類指揮(Human-in-command)；乙為人在迴圈外(Human-out-of-the-loop)', reason: '「人在迴圈外」是指完全放手給 AI 跑、人類根本不介入也不監看；但題目說管理員平時會監看、必要時會介入停止，所以不是迴圈外喔！' }
+        ]
+      },
+      {
+        id: 7,
+        category: 'data_privacy',
+        tag: '結構化資料設計',
+        question: '某工廠整合不同設備的運轉資料，後續系統需直接依「設備編號、量測時間、感測器類型」篩選資料，並計算各類感測器的平均值與異常次數。若希望匯入後不需再解析欄位內容，即可進行上述查詢與統計，下列哪一種資料設計最符合需求？',
+        answer: 'B',
+        analogy: '就像老師收作業分數，如果把「座號、日期、科目、分數」整齊填進統一的 Excel 表格格子裡，馬上就能算全班平均；如果大家全寫在一張大紙條或各寫各的暗號，老師還要一張張拆開重抄，累死啦！',
+        options: [
+          { key: 'A', text: '每筆資料固定記錄設備編號與時間，各感測器的量測結果則以「類型:數值」格式集中存於同一文字欄位', reason: '這樣把類型和數值黏在同一個格子裡，系統算平均前還得把文字切開來「解析」，違反題目「不需再解析欄位內容」的要求喔！' },
+          { key: 'B', text: '每筆資料固定記錄設備編號、時間、感測器類型與量測值，不同設備皆使用相同欄位定義', reason: '答對啦！這就是最標準、乾淨的「結構化資料表」，每個資訊各住自己的獨立房間且格式統一，一匯入就能直接篩選和算平均！' },
+          { key: 'C', text: '每筆資料固定記錄設備編號、時間及完整JSON內容，由各設備自行決定其中的感測器名稱與資料層級', reason: '讓各設備「自己決定名稱與層級」，就像A同學寫「國語」、B同學寫「國文」、C同學寫「Chinese」，系統根本沒辦法直接加總統計！' },
+          { key: 'D', text: '每筆紀錄保存設備編號與時間，實際量測結果則以不同設備產生的紀錄檔附件保存', reason: '把數據藏在附件檔案裡，就像把分數夾在課本裡交給老師，系統根本看不到裡面的數字，一定要打開解析才能算！' }
+        ]
+      },
+      {
+        id: 8,
+        category: 'data_privacy',
+        tag: '資料型態分類',
+        question: '某物流公司分析配送資料，其中「路線代碼」以101、102等數字作為識別代號，「服務評分」採1至5顆星的等級，「包裹重量」則以公斤記錄。下列對各欄位資料性質（名目類別、順序類別、數值資料）的判斷，何者最適當？',
+        answer: 'A',
+        analogy: '想像運動會：「背號 101、102」只是名字代號，102號沒有比101號厲害（名目類別）；「1到5顆星」有好壞排名的順序（順序類別）；「體重幾公斤」是真的可以加減乘除的數字（數值資料）！',
+        options: [
+          { key: 'A', text: '路線代碼：名目類別；服務評分：順序類別；包裹重量：數值資料', reason: '太棒了完全正確！路線代碼雖是數字但只當名字用＝名目；星等有高低順序＝順序；公斤重量可量測計算＝數值！' },
+          { key: 'B', text: '路線代碼：名目類別；服務評分：數值資料；包裹重量：順序類別', reason: '後面兩個顛倒囉！包裹重量（公斤）是真正的數值資料，而 1~5 顆星代表滿意等級順序，是順序類別。' },
+          { key: 'C', text: '路線代碼：順序類別；服務評分：名目類別；包裹重量：數值資料', reason: '前面兩個搞混囉！101 路線沒有比 102 路線「好或大」，所以沒有順序；反而是 5 顆星明顯比 1 顆星好，才是有順序的。' },
+          { key: 'D', text: '路線代碼：數值資料；服務評分：順序類別；包裹重量：名目類別', reason: '別被「101、102」騙了！就像電話號碼或公車號碼，雖然長得像數字，但 101 路線 + 102 路線不會變成 203 路線，它不是數值資料喔！' }
+        ]
+      },
+      {
+        id: 9,
+        category: 'data_privacy',
+        tag: '獨熱編碼與維度災難',
+        question: '某電商平台建立購買預測模型，其中「商品類別代碼」約有8,000種取值，且多數類別只出現在少量交易紀錄中。若直接將此欄位完整轉換為獨熱編碼(One-hot Encoding)，最需要注意下列哪一項問題？',
+        answer: 'A',
+        analogy: '獨熱編碼就像幫每個類別準備一個「專屬開關」。如果有 8,000 種商品，你的作業本上就要畫 8,000 個格子，每行只有 1 格寫「1」，其他 7,999 格全是「0」（超級空曠＝稀疏），書包重到背不動，而且出現沒幾次的商品 AI 根本學不會規律！',
+        options: [
+          { key: 'A', text: '產生大量稀疏欄位，導致資料維度過高，且稀少類別難以形成穩定的預測規律', reason: '完全正確！8,000 種取值一做 One-hot 就會暴增 8,000 個大多是 0 的欄位（高維稀疏），又佔記憶體又容易讓模型抓不到稀少類別的重點！' },
+          { key: 'B', text: '使模型誤將類別代碼視為連續數值，進而將代碼相近的商品判定為較為相似', reason: '剛好相反喔！「直接把類別轉成 1, 2, 3（標籤編碼）」才會讓模型誤會它們有大小順序；獨熱編碼本來就是為了「避免」這個問題才發明的！' },
+          { key: 'C', text: '改變不同類別的出現比例，自動賦予稀少商品類別較高的訓練權重', reason: '獨熱編碼只是把資料換一種寫法（變成一堆 0 和 1），不會偷偷改變商品出現的比例，也不會幫稀少商品加分（加權重）喔。' },
+          { key: 'D', text: '將未出現的類別自動視為缺失值，使後續資料補值取代原有的類別資訊', reason: '獨熱編碼裡，這筆資料不是該類別就填「0」，不是「空白缺失值」，所以不會觸發缺失值補值喔。' }
+        ]
+      },
+      {
+        id: 10,
+        category: 'data_privacy',
+        tag: '離群值與極端值處理',
+        question: '某工廠建立設備故障預測模型。清理設備溫度資料時發現少數讀值明顯高於正常範圍。比對系統紀錄、維修紀錄及其他感測器數據後，下列哪一種情況最適合將此類極端值保留作為模型訓練資料？',
+        answer: 'B',
+        analogy: '就像你每天量體溫都是 36.5 度，突然有一天變成 40 度！如果只是溫度計摔壞了，那筆數字要刪掉；但如果確認你真的生病發燒了，這筆 40 度就是超重要的「生病警訊」，一定要留給 AI 學習！',
+        options: [
+          { key: 'A', text: '該極端值源於感測器傳輸封包遺失所產生的隨機雜訊，保留後可增加訓練資料的多樣性', reason: '錯囉！傳輸錯誤產生的「雜訊」就像考卷印糊掉的墨水點，是假資料，留著只會害 AI 學到錯誤的東西，不能當成好資料！' },
+          { key: 'B', text: '該極端值經多重資料交叉比對，確認為設備發生故障前的真實早期特徵訊號', reason: '答對啦！我們的目標正是「預測設備故障」，所以確認是故障前的真實發燒訊號時，它就是最珍貴的線索，一定要保留！' },
+          { key: 'C', text: '該極端值能拉高整體樣本的平均數，有助於提升模型對正常樣本的預測信心與穩定度', reason: '剛好相反！極端值把平均數拉歪，反而會干擾對正常樣本的估計，就像班上突然轉來一個億萬富翁，把全班平均零用錢拉超高，根本不準。' },
+          { key: 'D', text: '為了維持原始資料的完整性，離群值在資料預處理階段皆不應被調整或刪除', reason: '太死板囉！如果是感測器故障或打字打錯（例如體溫寫成 365 度），當然要清理修正，不能什麼垃圾資料都全留著。' }
+        ]
+      },
+      {
+        id: 11,
+        category: 'data_privacy',
+        tag: '資料分析四層次',
+        question: '資料分析依目的可分為敘述性、診斷性、預測性與指示性四層次。某零售企業完成四項工作：(1)建立模型推估下一季各門市來客數；(2)統計上季各門市營收與客單價；(3)在既定行銷預算下，以最佳化演算法建議各門市促銷資源配置；(4)交叉比對營收下滑門市與競品開幕、天氣及促銷檔期之關聯。對應何者正確？',
+        answer: 'D',
+        analogy: '用考數學來記四層次：敘述性＝「我上次考了 60 分」（發生什麼事）；診斷性＝「因為我忘記背九九乘法表」（為什麼發生）；預測性＝「下次大概會考 70 分」（未來會怎樣）；指示性＝「建議每天練 10 題應用題效果最好」（應該怎麼做）！',
+        options: [
+          { key: 'A', text: '(1)指示性、(2)敘述性、(3)預測性、(4)診斷性', reason: '(1) 和 (3) 顛倒了！(1) 推估下一季來客數是在猜未來＝預測性；(3) 建議怎麼分配預算才是教大家怎麼做＝指示性。' },
+          { key: 'B', text: '(1)預測性、(2)敘述性、(3)診斷性、(4)指示性', reason: '(3) 和 (4) 顛倒了！(4) 交叉比對為什麼營收下滑，像醫生找病因＝診斷性；(3) 給出最佳配置建議才是開處方籤＝指示性。' },
+          { key: 'C', text: '(1)預測性、(2)診斷性、(3)敘述性、(4)指示性', reason: '(2) 只是統計上季營收，單純回報過去成績，是敘述性而不是找原因的診斷性喔。' },
+          { key: 'D', text: '(1)預測性、(2)敘述性、(3)指示性、(4)診斷性', reason: '全部命中！(1)推估未來＝預測性、(2)統計過去＝敘述性、(3)建議最佳做法＝指示性、(4)追查下滑原因＝診斷性！' }
+        ]
+      },
+      {
+        id: 12,
+        category: 'data_privacy',
+        tag: '特徵選擇',
+        question: '某製造廠建立設備故障預測模型，蒐集數百個感測器欄位。使用全部欄位會增加運算負擔且未能改善預測。團隊希望降低模型複雜度，同時維持所保留欄位的原有意義。下列哪項做法最符合特徵選擇(Feature Selection)？',
+        answer: 'C',
+        analogy: '整理書包去郊遊時，書包太重了！「特徵選擇」就是從原本的東西裡，只挑出「水壺、雨傘」這幾個有用的留下來，把「積木、字典」拿出來，留下的東西原本長怎樣就還是怎樣！',
+        options: [
+          { key: 'A', text: '將多個欄位組合成少數新變數，取代原始感測欄位', reason: '這是「特徵萃取 / 降維（像 PCA）」，就像把蘋果和香蕉打成綜合果汁，雖然變少杯了，但已經失去原本水果的樣子（原有意義）囉！' },
+          { key: 'B', text: '將連續感測數值分成高、中、低三類，轉為類別欄位', reason: '這是「離散化 / 分箱（Binning）」，欄位數量並沒有變少，只是把分數改成「優、甲、乙」等級而已。' },
+          { key: 'C', text: '選出與故障預測較有關的欄位，移除無關或資訊相似的欄位', reason: '答對啦！「選擇」就是挑選原本就有的好欄位、刪掉沒用或重複的欄位，既能減重又保留了原本欄位的清楚意義！' },
+          { key: 'D', text: '將各感測數值調整到相同尺度，保留全部原始欄位', reason: '這是「特徵縮放 / 標準化」，而且它「保留全部原始欄位」，書包裡的東西一樣多，完全沒有減少複雜度喔。' }
+        ]
+      },
+      {
+        id: 13,
+        category: 'data_privacy',
+        tag: '資料捕撈 Data Dredging',
+        question: '某電商團隊未事先設定特定研究假設，透過自動化特徵轉換檢驗顧客資料中100項特徵與購買金額的關係，未針對大量同時檢驗進行調整，結果竟然發現「會員編號末碼」與「購買金額」具統計顯著關聯。此分析的主要風險為？',
+        answer: 'C',
+        analogy: '如果你亂射 100 支箭，就算閉著眼睛，也可能剛好有一支矇中紅心！然後你指著那支箭大喊「我是神射手！」，其實只是試太多次剛好碰巧矇到的，這就叫「資料捕撈（亂撈一通）」！',
+        options: [
+          { key: 'A', text: '過擬合(Overfitting)：模型過度學習樣本特徵而降低樣本外預測能力', reason: '過擬合是指模型死背題庫、遇到新考題就不會寫；但題目說的是「沒設假設、一次亂測 100 個關係，矇到一個巧合」，重點在多重檢定陷阱。' },
+          { key: 'B', text: '資料洩漏(Data Leakage)：分析納入預測時點之後才可取得的資料內容', reason: '資料洩漏像考試前偷看到答案卷（未來資訊），但「會員編號末碼」本來早就存在，不是偷看未來答案喔。' },
+          { key: 'C', text: '資料捕撈(Data Dredging)：大量檢驗提高偶然發現顯著關聯的可能性', reason: '完全正確！沒有先想好原因就瘋狂測 100 個特徵，就算完全無關的「會員編號末碼」也可能因為機率巧合看起來很顯著，這就是資料捕撈！' },
+          { key: 'D', text: '選擇偏誤(Selection Bias)：樣本取得機制造成分析資料與目標母體不同', reason: '選擇偏誤是像「只在籃球場問大家喜不喜歡運動」，樣本挑偏了；題目並不是樣本挑錯，而是亂做太多統計檢驗。' }
+        ]
+      },
+      {
+        id: 14,
+        category: 'data_privacy',
+        tag: '對數轉換 Log Transformation',
+        question: '某資料團隊建立信用風險模型時，發現「年收入」欄位的多數觀測值集中於較低數值區域，少數觀測值遠高於其他資料。由於該欄位數值皆大於0，團隊決定進行對數轉換(Log Transformation)。下列何者最能說明此處理對資料特性的主要影響？',
+        answer: 'D',
+        analogy: '全班零用錢大多是 100 元，只有小富翁有 10,000,000 元，畫長條圖時小富翁的柱子會衝破天花板！用「對數（看它有幾個零）」轉換後，100 變成 2、一千萬變成 7，超長尾巴瞬間縮短變溫和，大家就能一起畫在同一張紙上啦！',
+        options: [
+          { key: 'A', text: '將數值限制於固定範圍，使不同變數具有一致的數值尺度', reason: '把數字硬壓進 0 到 1 之間叫做「最小最大正規化（Min-Max Normalization）」，對數轉換並沒有固定上限範圍喔。' },
+          { key: 'B', text: '將連續數值劃分為若干區間，使模型改以區間類別進行分析', reason: '把數字切段分組叫做「分箱（Binning）」，對數轉換後仍然是連續的數字，沒有變成類別喔。' },
+          { key: 'C', text: '將數值轉換為標準分數，使轉換後資料的平均數趨近於零', reason: '把平均數變 0、標準差變 1 叫做「Z-score 標準化」，跟取對數（Log）是不一樣的數學魔法！' },
+          { key: 'D', text: '壓縮較高數值間的絕對差距，使分布右側長尾現象得到緩和', reason: '答對啦！對數轉換最厲害的就是「把超級大的數字大幅壓扁」，讓向右拉超長的尾巴（右偏分布）變得平緩、更好分析！' }
+        ]
+      },
+      {
+        id: 15,
+        category: 'data_privacy',
+        tag: '差分隱私 Differential Privacy',
+        question: '某科技公司向合作夥伴提供用戶使用時長的統計報表。即使不提供個別用戶資料，合作夥伴仍可能透過多次、相近條件的統計查詢，比較結果差異而推估特定用戶資訊。下列何種技術最適合降低此推估風險並維持統計可用性？',
+        answer: 'A',
+        analogy: '假設有人先查「全班平均身高」，再查「除了小明以外的平均身高」，一減就知道小明多高！為了防堵這招，我們在每次回報統計結果時都偷偷加上一點點「隨機微調霧氣（雜訊）」，整體平均還是很準，但壞人再也算不出小明的真實身高，這就是「差分隱私」！',
+        options: [
+          { key: 'A', text: '差分隱私(Differential Privacy)', reason: '答對啦！差分隱私專門透過加入經過精密計算的「隨機雜訊」，讓別人就算一直用相近條件比對統計報表，也推算不出特定某個人的資料！' },
+          { key: 'B', text: '資料遮罩(Data Masking)', reason: '資料遮罩就像把身分證字號變成「A123****89」，適合遮住單筆資料的敏感字，但沒辦法防止人家用「多次統計相減」來偷算喔。' },
+          { key: 'C', text: 'k-匿名化(k-Anonymity)', reason: 'k-匿名化是把一群人的特徵模糊化（例如年齡寫 20~30 歲），讓每組至少有 k 個人長得一樣，它是用在靜態資料表發布，對「多次動態統計查詢比對」防護力不足。' },
+          { key: 'D', text: '存取權限控管(Access Control)', reason: '這只是決定「誰可以進門看報表」，但合作夥伴本來就是有權限看報表的人，門鎖再緊也擋不住他拿報表互相相減推估喔。' }
+        ]
+      },
+      {
+        id: 16,
+        category: 'data_privacy',
+        tag: '個資去識別化與資料治理',
+        question: '某企業規定含個資客服紀錄不得離開內網或直接用於訓練。團隊已將姓名及會員編號改為代碼，但對話文字仍可能包含電話、地址，且代碼對照表放於同一專案空間。正式訓練前何種處理最適當？',
+        answer: 'C',
+        analogy: '就像玩秘密特務遊戲：你把名字改成代號「007」，但你在信件裡還寫著「我家住大安路5號、電話0912...」，而且還把「007＝王小明」的密碼本就貼在信封旁邊！當然要把信裡的地址電話塗黑，密碼本鎖到別的房間，而且不能帶出校門（留在內網）！',
+        options: [
+          { key: 'A', text: '直接使用代碼化紀錄在內網訓練，因直接識別欄位已完成替換', reason: '太危險啦！對話文字裡還有電話和地址，AI 可能會把它們全部背起來，這樣還是違反「不得直接用含個資紀錄訓練」的規定！' },
+          { key: 'B', text: '加密代碼對照表後在內網訓練，對話文字維持原始內容', reason: '只保護對照表不夠喔！對話文字裡「沒遮掉的電話和地址」依然赤裸裸地流進訓練資料裡了。' },
+          { key: 'C', text: '檢查並遮罩對話中的識別資訊，分離控管對照表後在內網訓練', reason: '最周全的滿分做法！把藏在對話裡的電話地址遮掉、對照表分開保管不放一起、而且乖乖留在內網訓練，完全符合規範！' },
+          { key: 'D', text: '將代碼化紀錄傳至外部雲端訓練，並限制廠商下載資料', reason: '一開始就犯規囉！題目明講「含個資紀錄不得離開內網」，傳去外部雲端就直接踩紅線了。' }
+        ]
+      },
+      {
+        id: 17,
+        category: 'data_privacy',
+        tag: '資料最小化原則',
+        question: '某農業科技公司蒐集農民姓名、聯絡方式、農場精確座標、作物影像及害蟲標籤。害蟲辨識模型只需影像、害蟲標籤及鄉鎮層級區域資訊；姓名與聯絡方式由客服部門使用。下列哪項資料處理規劃最能兼顧業務需求並降低個人識別風險？',
+        answer: 'C',
+        analogy: '就像學校醫護室需要知道你的「過敏史與家長電話」，但美術老師只需要你的「畫作和年級」！各部門只拿「工作真正需要的最少資料」，不需要把你的電話和精確家裡地址也給美術老師，這叫「資料最小化」！',
+        options: [
+          { key: 'A', text: '將全部資料加密後，仍由模型訓練人員解密並共同使用', reason: '既然訓練人員自己就能解密看到全部資料，那加密對防範內部過度接觸個資就沒效果，還是讓不相關的人看到了農民個資！' },
+          { key: 'B', text: '只將姓名替換為編號，並在訓練資料中保留聯絡方式與精確座標', reason: '留著「電話」和「精確 GPS 座標」，別人一查地圖就知道是誰的農場，改掉姓名根本沒用喔！' },
+          { key: 'C', text: '分開管理客服與訓練資料，訓練資料移除姓名、聯絡方式並將座標轉為鄉鎮層級', reason: '完美兼顧！客服部依然有聯絡方式可以服務農民，訓練部只拿影像、標籤和粗略的「鄉鎮區」，既能練出好模型又保護農民隱私！' },
+          { key: 'D', text: '刪除所有農民及農場相關資料，只保留未分類的作物影像', reason: '矯枉過正啦！把客服要用的聯絡方式跟模型要用的「害蟲標籤」都刪光，客服沒辦法聯絡、AI 也沒標籤可學，業務直接停擺！' }
+        ]
+      },
+      {
+        id: 18,
+        category: 'ml_eval',
+        tag: '監督式學習',
+        question: '某電子製造商準備建立產品影像瑕疵檢測模型。現有大量產品影像，其中部分已標示「正常、刮傷、裂痕、缺角」，其餘未標記。若希望模型直接判斷新影像所屬的既定瑕疵類別，且已有足夠數量的正確標記資料，下列哪種作法最適當？',
+        answer: 'B',
+        analogy: '你已經有一整疊「附有標準答案的練習題」（標好正常、刮傷、裂痕、缺角的照片），而且題數非常充足！最直接有效的方法當然是讓 AI 照著標準答案好好練習（監督式學習），考試時就能精準判斷新照片！',
+        options: [
+          { key: 'A', text: '先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別', reason: '這是非監督式分群，模型根本不知道人類定義的「刮傷、裂痕」叫什麼名字，很容易把光線暗的正常品跟裂痕分到同一堆喔。' },
+          { key: 'B', text: '使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別', reason: '完全正確！既有明確類別、又有足夠的正確標記資料，直接採用「監督式分類學習」就是最準確、最直接的做法！' },
+          { key: 'C', text: '讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略', reason: '這是「強化學習」，適合下圍棋、玩電玩這種需要一步步互動拿分數的任務，拿來做單純的照片分類太繞遠路了。' },
+          { key: 'D', text: '將未標記影像作為主要訓練資料，僅利用少量標記資料協助模型建立分類邊界', reason: '這是「半監督式學習」，通常是「標記資料非常少、不夠用」時才不得已用的方法；題目已經說「已有足夠數量的正確標記資料」，當然以標記資料為主最穩！' }
+        ]
+      },
+      {
+        id: 19,
+        category: 'ml_eval',
+        tag: '泛化能力與測試集規範',
+        question: '某零售商開發商品退貨預測模型。模型甲訓練準確率96%、驗證準確率78%；模型乙分別為89%與87%。若希望選擇泛化(Generalization)能力較佳的模型，且保留測試集供最後評估，下列做法何者最適當？',
+        answer: 'B',
+        analogy: '甲同學寫練習卷考 96 分，但一寫模擬考就掉到 78 分（死背題目、過擬合）；乙同學練習卷 89 分、模擬考 87 分（實力超穩、舉一反三能力強）！我們當然選乙同學，而且「期末大考卷（測試集）」只能留到最後考一次驗收，不能拿來偷練！',
+        options: [
+          { key: 'A', text: '選擇模型甲，並依測試集結果持續調整超參數', reason: '犯了兩個大忌！第一，模型甲嚴重過擬合（96%掉到78%）；第二，絕對不能看「測試集」去調參數，那就像偷看期末考卷改答案，分數就不準了！' },
+          { key: 'B', text: '選擇模型乙，並以測試集進行一次最終效能評估', reason: '完全正確！模型乙在驗證集分數較高且落差小（泛化能力好），選好模型後再用從沒看過的測試集做一次最終驗收，最標準！' },
+          { key: 'C', text: '選擇模型甲，並將驗證資料加入訓練以提高準確率', reason: '模型甲已經是死背王了，把驗證資料也拿去背，只會讓你失去公平檢查模型的尺喔。' },
+          { key: 'D', text: '選擇模型乙，並以訓練集結果作為最終效能依據', reason: '選乙是對的，但不能拿「寫過的練習卷（訓練集）」當最終成績，一定要用沒看過的「測試集」才算數！' }
+        ]
+      },
+      {
+        id: 20,
+        category: 'ml_eval',
+        tag: '分類改迴歸',
+        question: '某物流公司希望預測每件包裹實際需要的配送時間。團隊將歷史配送時間分成「30分鐘內、30~60分鐘、60分鐘以上」三類後訓練分類模型，但管理者無法直接估算各訂單預計需要多少分鐘。下列調整何者最適當？',
+        answer: 'B',
+        analogy: '你想知道披薩「幾分鐘後會送到」，結果外送 App 只回答你「大概 30 到 60 分鐘」，你還是不知道是 31 分鐘還是 59 分鐘！想要精準預測出「42 分鐘」這種具體數字，就要改用「迴歸模型」！',
+        options: [
+          { key: 'A', text: '保留三類目標，但以1、2、3取代原本的類別名稱，使模型輸出可直接進行數值運算', reason: '換湯不換藥啦！就算把名稱改成 1、2、3，輸出「2」還是只代表 30~60 分鐘，你還是不知道到底是幾分鐘！' },
+          { key: 'B', text: '以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時間', reason: '答對啦！迴歸（Regression）專門用來預測連續的具體數值（例如 42.5 分鐘），最符合管理者估算實際時間的需求！' },
+          { key: 'C', text: '增加配送時間的分類區間數量，使模型能以更多類別近似實際配送時間', reason: '切太多區間（例如每 1 分鐘一類）會讓分類變得超難學、每個類別樣本變很少，而且遠不如直接用迴歸模型來得自然精準。' },
+          { key: 'D', text: '移除配送時間標籤，改由模型依訂單特徵形成群組，再以群組編號代表配送時間', reason: '把正確時間標籤刪掉改成無監督分群，模型只會分出「第1群、第2群」，群組編號跟「要送幾分鐘」一點關係都沒有喔！' }
+        ]
+      },
+      {
+        id: 21,
+        category: 'ml_eval',
+        tag: '最佳化器 Adam',
+        question: '某公司使用深度學習模型辨識產品瑕疵。訓練模型時，團隊選用框架內建的 Adam (Adaptive Moment Estimation)最佳化器(Optimizer)。從模型訓練的基本概念來看，主要考量為何？',
+        answer: 'D',
+        analogy: '訓練模型就像閉著眼睛走下山谷找最低點（錯誤最少的地方）。最佳化器 Adam 就像一雙「聰明自動變速登山鞋」，坡陡時幫你小步穩走、平緩時大步快跑，自動幫每個參數調整「更新步伐的大小」，省去我們一直手動試步幅的麻煩！',
+        options: [
+          { key: 'A', text: '協助瑕疵影像資料自動完成資料標記，減少人工分類', reason: '最佳化器是在「訓練調參數」時用的，不會幫你幫照片貼標籤喔！' },
+          { key: 'B', text: '協助瑕疵辨識模型自動選定網路架構，減少模型設計', reason: '自動挑神經網路長相叫做「神經架構搜尋（NAS）」，不是 Adam 最佳化器的工作喔。' },
+          { key: 'C', text: '協助瑕疵辨識系統自動完成模型部署，減少環境設定', reason: '把模型放到伺服器上線運作叫做「模型部署（MLOps）」，跟訓練階段的 Adam 最佳化器無關。' },
+          { key: 'D', text: '協助瑕疵辨識模型調整參數更新幅度，減少反覆設定', reason: '完全正確！Adam 結合了動量與自適應學習率，能自動幫模型調整每個參數的更新步伐（學習率），讓訓練又快又穩，不用人工一直反覆微調！' }
+        ]
+      },
+      {
+        id: 22,
+        category: 'ml_eval',
+        tag: '監督 vs 非監督學習',
+        question: '某零售業者規劃兩項會員分析：甲利用歷史會員資料及實際次月消費金額，預測其他會員下個月消費金額；乙依購物頻率、消費金額及商品偏好，找出行為相近的會員群體，未預先設定類別。何種學習方式與任務方法最適合？',
+        answer: 'A',
+        analogy: '甲有「歷史真實金額」當標準答案，要猜的是「多少錢（連續數字）」，所以是監督式學習＋迴歸；乙「沒有預設類別」，純粹把習慣相像的客人湊成小圈圈，所以是非監督式學習＋分群！',
+        options: [
+          { key: 'A', text: '甲採監督式學習並以迴歸預測消費金額；乙採非監督式學習並以分群找出相似群體', reason: '滿分答對！有答案猜數字＝監督式＋迴歸；沒答案找相似圈圈＝非監督式＋分群，邏輯超清楚！' },
+          { key: 'B', text: '甲採監督式學習並以分類預測消費金額；乙採非監督式學習並以分群找出相似群體', reason: '甲錯了喔！消費金額是「多少元」的連續數值，應該用「迴歸」，不是「分類」。' },
+          { key: 'C', text: '甲採非監督式學習並以分群預測消費金額；乙採監督式學習並以迴歸找出相似群體', reason: '這兩個完全寫反了！甲明明有實際消費金額當答案，是監督式；乙沒有預先設定類別，才是非監督式。' },
+          { key: 'D', text: '甲採監督式學習並以迴歸預測消費金額；乙採監督式學習並以分類找出相似群體', reason: '乙錯了喔！題目清楚寫著「未預先設定群體類別」，既然沒有預設類別答案，就不可能是監督式分類！' }
+        ]
+      },
+      {
+        id: 23,
+        category: 'ml_eval',
+        tag: '概念漂移與模型更新',
+        question: '某零售商利用歷史銷售建立需求預測模型。近期新增外送服務後，部分商品購買時段與通路占比改變，但實體門市原有購買模式仍持續存在，且歷史資料量遠多於近期資料。若希望更新模型以適應目前需求型態，何者最適當？',
+        answer: 'C',
+        analogy: '就像班上最近多了「線上點餐」的新習慣，但大家還是會去「福利社排隊」。如果全拿舊日記來學，新外送習慣會被淹沒；如果只看這週日記，又會忘記平常福利社怎麼買！所以要把「最新外送資料」和「有代表性的舊資料」適當混在一起重練，再分別檢查兩種習慣都準不準！',
+        options: [
+          { key: 'A', text: '以近期銷售資料更新模型，並使用歷史資料檢查更新後的整體預測表現', reason: '只用近期資料容易忘記實體門市的季節規律，而且拿「已經過時的歷史資料」來當考試標準，也看不出模型對現在新習慣準不準喔！' },
+          { key: 'B', text: '合併全部歷史與近期資料，維持原有資料比例重新訓練並檢查預測表現', reason: '題目說「歷史資料遠多於近期資料」，如果不調比例全混在一起，就像一滴草莓汁滴進一大桶白開水，新外送模式會完全被稀釋掉！' },
+          { key: 'C', text: '混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現', reason: '最聰明的做法！既能學到新的外送模式，又保留了實體門市的老經驗，還能分開驗收兩種通路的預測準度！' },
+          { key: 'D', text: '保留原有模型不重新訓練，依近期平均銷量調整各商品的需求預測結果', reason: '外送改變的是「購買時段與通路占比」，光靠整體平均銷量硬加硬減，沒辦法抓到宵夜時段外送暴增這種細部變化喔！' }
+        ]
+      },
+      {
+        id: 24,
+        category: 'ml_eval',
+        tag: '混淆矩陣 Confusion Matrix',
+        question: '某工廠影像分類模型用於辨識刮傷、裂痕、凹陷及正常產品。整體準確率未明顯下降，但想確認模型常將哪些產品類別彼此混淆。檢視混淆矩陣(Confusion Matrix)最能獲得何種資訊？',
+        answer: 'D',
+        analogy: '混淆矩陣就像一張「認人搞錯對照表」！直排寫著「實際上是誰（例如裂痕）」，橫排寫著「AI 把它猜成誰（例如刮傷）」，一眼就能看出 AI 是不是老把「裂痕」認成「刮傷」！',
+        options: [
+          { key: 'A', text: '各項影像特徵對模型判斷結果的重要程度', reason: '那是「特徵重要性（Feature Importance）」，用來看出哪個線索最重要，不是混淆矩陣的功能。' },
+          { key: 'B', text: '不同分類門檻下真正率(TPR)與偽陽性率(FPR)的變化', reason: '這是「ROC 曲線」畫出來的圖，用來調整及格門檻的，不是混淆矩陣本身喔。' },
+          { key: 'C', text: '各產品影像經降維後在平面上的分布情形', reason: '把照片壓成平面點點圖是「降維視覺化（如 t-SNE / PCA）」，不是混淆矩陣。' },
+          { key: 'D', text: '各實際類別分別被模型判定為哪些類別', reason: '答對啦！混淆矩陣把「實際類別」和「預測類別」排成格子，哪兩個類別最常被 AI 認錯，一看就清清楚楚！' }
+        ]
+      },
+      {
+        id: 25,
+        category: 'ml_eval',
+        tag: '強化學習 Reinforcement Learning',
+        question: '某溫室農場導入AI控制系統，每30分鐘依感測資料選擇是否調整溫度、濕度與光照。農場無法預先提供正確操作，但系統會依作物生長表現與能源消耗計算分數，並以長期累積分數調整策略。哪一種學習方式最適合？',
+        answer: 'D',
+        analogy: '就像訓練小狗或玩瑪利歐電玩！沒有人先給小狗一本標準答案課本，而是小狗做對動作（植物長得好又省電）就給餅乾加分，做錯就扣分，久了它就會自己摸索出拿最高分的絕招，這就是「強化學習」！',
+        options: [
+          { key: 'A', text: '監督式學習(Supervised Learning)', reason: '監督式學習需要「先給每一題的標準答案」，但題目已經明說「農場無法預先提供正確操作」囉！' },
+          { key: 'B', text: '非監督式學習(Unsupervised Learning)', reason: '非監督式學習是自己找相似群組，沒有「給分數獎勵來調整動作策略」的機制。' },
+          { key: 'C', text: '半監督式學習(Semi-supervised Learning)', reason: '半監督式需要一部分標準答案加上大量沒標籤資料，但這裡是靠「動作後拿長期分數」學習，不是靠標籤。' },
+          { key: 'D', text: '強化學習(Reinforcement Learning)', reason: '完全正確！透過「觀察環境 → 採取行動 → 獲得獎勵分數 → 追求長期最高分」，正是強化學習的招牌特色！' }
+        ]
+      },
+      {
+        id: 26,
+        category: 'ml_eval',
+        tag: '分類與迴歸演算法',
+        question: '某銀行運用歷史授信資料訓練模型，依申請人財務特徵判斷貸款申請結果為「核准」或「拒絕」。下列何種演算法最不適合用於此模型？',
+        answer: 'A',
+        analogy: '「核准」或「拒絕」是是非題（分類任務）！羅吉斯迴歸、決策樹、隨機森林都是回答是非題的高手；但「線性迴歸」只會畫一條無限延伸的斜線來算連續數字（像體重、房價），拿來猜「核准/拒絕」可能會算出 1.8 或 -0.5 這種奇怪的數字，最不適合！',
+        options: [
+          { key: 'A', text: '線性迴歸(Linear Regression)', reason: '答對了（它最不適合）！線性迴歸是用來預測連續數值（如金額、溫度）的，輸出沒有界線，不適合直接拿來做「核准／拒絕」這種二元分類！' },
+          { key: 'B', text: '羅吉斯迴歸(Logistic Regression)', reason: '別被它名字裡的「迴歸」騙了！羅吉斯迴歸會把輸出壓在 0~1 的機率之間，是超級經典的「二元分類」高手，非常適合！' },
+          { key: 'C', text: '決策樹(Decision Tree)', reason: '決策樹像層層問答（例如：年收大於50萬嗎？是→核准），非常適合做核准／拒絕的分類任務！' },
+          { key: 'D', text: '隨機森林(Random Forest)', reason: '隨機森林就是「好多棵決策樹一起投票」，分類能力又穩又準，非常適合這個任務！' }
+        ]
+      },
+      {
+        id: 27,
+        category: 'ml_eval',
+        tag: '支援向量機 SVM 最大間隔',
+        question: '某銀行使用支援向量機(SVM)判斷貸款違約風險。採用最大間隔(Maximum Margin)設計，主要希望達到下列何種效果？',
+        answer: 'C',
+        analogy: '想像桌上左邊放紅豆（會違約）、右邊放綠豆（不會違約），你要在中間畫一條楚河漢界。「最大間隔」就是把這條線畫在「最寬敞的正中間」，離紅豆和綠豆都盡量遠一點！這樣就算有顆豆子稍微滾動一點點，也不會馬上越界被認錯！',
+        options: [
+          { key: 'A', text: '找出對貸款違約結果影響最大的申請條件', reason: '找哪個條件最重要是「特徵重要性分析」，不是 SVM 最大間隔的主要目的喔。' },
+          { key: 'B', text: '平衡違約與未違約案件的資料筆數', reason: '讓兩邊筆數一樣多叫做「資料重抽樣（如過採樣 SMOTE）」，畫分界線並不會改變資料筆數。' },
+          { key: 'C', text: '降低申請條件略有變動就改變判斷結果的情形', reason: '答對啦！分界線留出最寬的安全緩衝區（最大間隔），容錯空間變大，申請人資料只要稍微變動一點點，就不會輕易跨線造成誤判，泛化能力更穩！' },
+          { key: 'D', text: '分別為不同貸款產品建立多套判斷規則', reason: '最大間隔是在找「一條最穩的分界超平面」，不是幫每個產品分開寫不同規則喔。' }
+        ]
+      },
+      {
+        id: 28,
+        category: 'ml_eval',
+        tag: '決策樹剪枝防過擬合',
+        question: '某物流公司以決策樹預測貨物延遲風險。模型在訓練資料表現良好，但在驗證資料表現明顯下降，且部分末端節點僅包含少數配送紀錄。若希望降低模型對特定規則的依賴，何種調整最適當？',
+        answer: 'B',
+        analogy: '這棵決策樹長得太茂密、太鑽牛角尖了，甚至為了「禮拜二下雨且司機穿紅衣服的那 2 筆包裹」專門長出一根樹枝（過擬合）！解決方法就是拿大剪刀把沒什麼用的細小末端樹枝「剪掉（剪枝 Pruning）」，讓樹變單純、變健康！',
+        options: [
+          { key: 'A', text: '提高決策樹允許建立的最大深度，以保留更多局部配送模式', reason: '反效果啦！讓樹長得更深，它就會背下更多零碎特例，過擬合會變得更嚴重喔！' },
+          { key: 'B', text: '移除改善幅度有限的末端分支，以降低決策樹的模型複雜度', reason: '答對啦！這就是「決策樹剪枝（Pruning）」，把太瑣碎、沒什麼幫助的末端樹枝剪掉，降低複雜度，模型遇到新路線就會更準！' },
+          { key: 'C', text: '降低葉節點所需的最少樣本數，使少數配送紀錄能獨立形成節點', reason: '這也是反效果！應該要「提高」最少樣本數才對，降低只會讓少數特例更容易各自佔山為王。' },
+          { key: 'D', text: '增加可供模型選擇的配送特徵，使決策樹建立更多候選分割條件', reason: '樹已經太複雜、太愛鑽牛角尖了，再丟更多特徵給它只會讓它切得更碎、更死背喔！' }
+        ]
+      },
+      {
+        id: 29,
+        category: 'ml_eval',
+        tag: '常見模型與任務配對',
+        question: '某客服中心規劃運用機器學習或深度學習處理通話與文字資料。下列模型與應用方式的搭配，何者最適合？',
+        answer: 'C',
+        analogy: '說話的聲音是一句接一句、有前後順序的！LSTM（長短期記憶網路）就像擁有「好記性的小耳朵」，能記住你前面說的話再搭配後面說的話，超適合聽懂連續語音！',
+        options: [
+          { key: 'A', text: '使用K平均分群(K-means)預測已設定類別的客訴原因', reason: 'K-means 是非監督式分群，用來自己找群組的；如果「已經設定好類別」，應該用監督式分類模型才對！' },
+          { key: 'B', text: '使用線性迴歸(Linear Regression)判斷通話內容所屬的客訴類別', reason: '線性迴歸只會猜連續數字（像體重、價錢），不能拿來判斷「客訴類別」喔！' },
+          { key: 'C', text: '使用長短期記憶網路(LSTM)分析連續語音內容', reason: '完全正確！LSTM 是一種擅長處理「時間序列與前後順序資料」的深度學習模型，非常適合分析連續的語音或文字！' },
+          { key: 'D', text: '使用決策樹(Decision Tree)根據通話內容自動產生完整客服答覆', reason: '決策樹只會走「是／否」路線做分類或迴歸，它不會像大語言模型（LLM）那樣自己創作流暢的完整對話喔！' }
+        ]
+      },
+      {
+        id: 30,
+        category: 'xai',
+        tag: '可解釋 AI：LIME',
+        question: '某金融機構使用複雜信用風險模型，並以 LIME (Local Interpretable Model-Agnostic Explanations)說明單一申請案件被判定為高風險的原因。下列何者最符合 LIME 產生解釋的方式？',
+        answer: 'A',
+        analogy: '地球是圓的且地形超複雜，但如果你只想知道「我家巷口怎麼走」，畫一張小小的「平面巷口地圖」就夠清楚了！LIME 就是在這單一案件的「附近（局部）」，畫一個簡單好懂的小模型，來近似解釋複雜大腦為什麼這樣判！',
+        options: [
+          { key: 'A', text: '在該案件附近建立較簡單且可解釋的模型，以近似原模型的局部判斷', reason: '滿分答對！LIME 的 L 就是 Local（局部），它會在該筆資料附近稍微微調產生類似樣本，用簡單模型（如線性模型）局部模仿原本的複雜模型，藉此說出原因！' },
+          { key: 'B', text: '以較簡單且可解釋的模型，完整取代原模型對所有案件的判斷', reason: '不是要換掉原本厲害的大模型喔！LIME 只負責當「單一案件的翻譯官」，原本的預測還是交給大複雜模型。' },
+          { key: 'C', text: '直接讀取原模型內建的規則，呈現模型原本使用的固定決策流程', reason: 'LIME 是「模型無關（Model-Agnostic）」的，它把原模型當成黑盒子，只看輸入跟輸出，不會直接拆開去讀內部規則。' },
+          { key: 'D', text: '彙整全部案件的預測結果，找出各項特徵對整體模型的平均影響', reason: '這是「全域解釋（Global Explanation）」，看全部人的平均；而 LIME 主打的是「單一案件的局部解釋（Local）」！' }
+        ]
+      },
+      {
+        id: 31,
+        category: 'xai',
+        tag: '顯著性圖 Saliency Map',
+        question: '某製造商使用影像分類模型檢視電路板外觀，並以顯著性圖(Saliency Map)呈現模型關注的位置。將同一張影像微調亮度與壓縮後，分類結果未變，但顯著性圖標示的區域明顯不同。此測試結果最適合說明哪項問題？',
+        answer: 'B',
+        analogy: '想像老師批改同一張畫，分數一樣都是 90 分，但你只是把教室電燈調亮一點點，老師指著說「我喜歡這朵雲」突然變成指著「我喜歡這棵樹」！這說明顯著性圖這個解釋工具太敏感、不夠穩定啦！',
+        options: [
+          { key: 'A', text: '產生顯著性圖前必須另外標註影像中的瑕疵位置', reason: '顯著性圖是直接靠計算像素梯度自動畫出熱區的，不需要人類事先框出瑕疵位置喔。' },
+          { key: 'B', text: '顯著性圖的解釋結果可能受到影像變化影響而不夠穩定', reason: '完全正確！照片只是稍微調亮、壓縮，判斷結果都沒變，但解釋圖卻大變樣，這正說明了顯著性圖容易受微小擾動影響而「不穩定」！' },
+          { key: 'C', text: '顯著性圖標示的區域可能與模型實際使用的判斷依據存在差異', reason: '雖然顯著性圖有時確實有忠實度問題，但題目做的實驗是「微調亮度壓縮後，兩張顯著性圖彼此不同」，這最直接證明的是「不穩定性」！' },
+          { key: 'D', text: '顯著性圖只能呈現整體資料，無法解釋單一影像的預測', reason: '剛好相反！顯著性圖本來就是專門畫在「單張照片」上的局部視覺解釋工具喔。' }
+        ]
+      },
+      {
+        id: 32,
+        category: 'xai',
+        tag: '部分依賴圖 PDP',
+        question: '某保險公司以部分依賴圖(Partial Dependence Plot, PDP)分析客戶年齡與續保機率預測結果的關係。下列何者通常無法直接由部分依賴圖呈現？',
+        answer: 'C',
+        analogy: '部分依賴圖（PDP）就像畫出「全班各身高對應的『平均』跳高成績曲線」。你可以看到大家平均起來是不是越高跳越高、曲線彎不彎，但你「看不到小明跟小華兩個人各自跳多高」（如果小明特別矮卻超會跳，會被平均掉）！',
+        options: [
+          { key: 'A', text: '年齡與平均預測結果之間的整體變化趨勢', reason: '這正是 PDP 最擅長呈現的！從曲線上升或下降，一眼就能看出平均趨勢。' },
+          { key: 'B', text: '年齡與平均預測結果之間的非線性關係', reason: '如果曲線先上升再下降（彎彎曲曲的），PDP 可以直接呈現這種非線性關係喔！' },
+          { key: 'C', text: '不同客戶在年齡變化下的個別預測反應', reason: '答對啦（它無法直接呈現）！PDP 把所有客戶的結果取了「平均值」，所以個別客戶之間的差異會被蓋掉（要看每個人各自的曲線要改用 ICE 圖喔）！' },
+          { key: 'D', text: '年齡變化時模型平均預測結果的變動幅度', reason: '看 PDP 縱軸的高低起伏，就能直接讀出平均預測結果變動了多少幅度！' }
+        ]
+      },
+      {
+        id: 33,
+        category: 'genai_llm',
+        tag: '模型量化 Quantization',
+        question: '某公司希望將生成式AI模型部署於門市設備。原模型回應品質符合需求，但設備記憶體不足且推論速度不夠快。希望盡量保留原模型能力並降低資源需求，下列作法何者最適當？',
+        answer: 'A',
+        analogy: '這就像把一張超佔空間的 4K 巨無霸照片，稍微壓縮成畫質還是很清楚的手機版，或是把圓周率 3.14159265 簡化成 3.14！少記很多小數點（降低參數精度＝量化），模型就變輕巧、跑超快，門市小電腦也裝得下啦！',
+        options: [
+          { key: 'A', text: '降低模型參數的表示精度，再測試輸出品質與推論效能是否符合需求', reason: '完全正確！這就是「量化（Quantization）」（例如從 FP16 降成 INT8 或 INT4），能大幅減少記憶體佔用並加速推論，同時盡量保留原模型實力！' },
+          { key: 'B', text: '增加模型訓練資料與訓練次數，再重新部署完整模型至門市設備', reason: '讀再多書，只要模型原本的大腦體積（參數量與精度）沒縮小，門市設備的記憶體還是一樣塞不下喔！' },
+          { key: 'C', text: '延長模型可接收的輸入內容長度，使單次推論能取得更多背景資訊', reason: '輸入變長反而會吃掉「更多」記憶體、算得「更慢」，完全幫倒忙！' },
+          { key: 'D', text: '提高模型生成時的隨機程度，使不同請求能產生更多樣化的回答', reason: '調高溫度（隨機性）只會讓回答變天馬行空，跟縮小記憶體、加快推論速度完全沒關係喔。' }
+        ]
+      },
+      {
+        id: 34,
+        category: 'genai_llm',
+        tag: '遞迴語言模型 RLM',
+        question: '某金融機構需運用大型語言模型分析遠超過上下文視窗(Context Window)的多年年報，評估採用遞迴語言模型(Recursive Language Models, RLM)推論策略。下列何者最能說明其處理長篇內容的方式？',
+        answer: 'A',
+        analogy: '如果老師給你一本 1,000 頁的百科全書，你的書桌（上下文視窗）根本攤不開！RLM 的聰明做法是把大書放旁邊書架（模型外部），自己寫小程式把書切成一章一章小任務，輪流讀完做筆記，最後再把所有筆記合併成總結論！',
+        options: [
+          { key: 'A', text: '將長篇內容存放於模型外部，由模型撰寫程式檢視並切分所需片段，將子任務依序處理，最後整合結果', reason: '答對啦！遞迴語言模型（RLM）就是把超長文本當成外部環境變數，讓模型透過程式主動檢視、切片並遞迴呼叫處理子任務，最後整合答案！' },
+          { key: 'B', text: '將長篇內容建立向量索引，依語意相似度檢索相關段落，再由模型直接產生最終答案', reason: '這是經典的「檢索增強生成（RAG）」，靠向量搜尋抓幾段相關的回來答，不是 RLM 遞迴拆解子任務的方式喔。' },
+          { key: 'C', text: '調整模型的注意力機制與位置編碼，擴大模型單次推論可直接讀取的上下文視窗', reason: '這是「長上下文架構擴展（Long-Context Extension）」，直接把書桌變大，而不是 RLM 的推論策略。' },
+          { key: 'D', text: '使用長篇內容重新訓練模型，將文件知識寫入模型參數後，再由模型回答相關問題', reason: '這是「持續預訓練／微調」，把整本書背進腦袋裡，超級花錢花時間，也不是 RLM 的做法！' }
+        ]
+      },
+      {
+        id: 35,
+        category: 'genai_llm',
+        tag: 'LLM 預測下一個 Token 原理',
+        question: '某企業財務部使用大型語言模型撰寫分析報告，文字流暢卻偶爾算錯簡單的利息金額。從大型語言模型的生成原理判斷，最主要原因為何？',
+        answer: 'C',
+        analogy: '大語言模型其實像超強的「文字接龍高手」，它算數學不是真的拿出計算機一步一步按，而是靠語氣去「猜下一個最像答案的數字」！所以文筆超順，但遇到要精準算數時就可能「猜錯」喔！',
+        options: [
+          { key: 'A', text: '模型生成時具有取樣機制，因此數值計算的正確性主要取決於取樣溫度設定', reason: '就算把溫度調到 0（完全不隨機），模型如果本來就預測錯下一個數字，還是一樣會算錯喔！' },
+          { key: 'B', text: '模型能處理的上下文長度有限，因此數值計算的正確性主要受輸入長度限制', reason: '就算題目只有短短十個字，遠沒超過長度限制，大語言模型依然可能算錯利息或多位數乘法。' },
+          { key: 'C', text: '模型依語境預測後續Token，生成過程不保證依確定性運算規則執行計算', reason: '完全正確！LLM 的本質是「根據前後文機率預測下一個詞元（Token）」，而不是內建嚴格的數學計算機規則，所以偶爾會算錯數！' },
+          { key: 'D', text: '模型透過注意力機制建立Token關聯，因此數值計算正確性主要取決於注意力分布', reason: '注意力機制是幫忙看懂字詞關聯的，但算錯數學的根本原因在於它是「機率文字接龍」，不是執行精確的算術引擎。' }
+        ]
+      },
+      {
+        id: 36,
+        category: 'genai_llm',
+        tag: 'GAN vs 擴散模型',
+        question: '某企業規劃運用AI即時產生虛擬角色影像，比較傳統生成對抗網路(GAN)與傳統擴散模型(Diffusion Model)的基本特性，下列何者最適當？',
+        answer: 'B',
+        analogy: 'GAN 像「畫家（生成器）與嚴格評審（鑑別器）PK」，練好之後畫家「一筆刷過去」瞬間就出圖（推論超快），但練習時兩人常吵架不穩定，畫家甚至可能偷懶只畫同一種臉（模式崩潰）；擴散模型則像雕塑家從一團雜訊霧氣裡「一步步慢慢雕清晰」，畫質多元穩定但步驟多、比較慢！',
+        options: [
+          { key: 'A', text: 'GAN通常需在推論時反覆去除雜訊，雖然生成步驟較多，但較不容易發生模式崩潰', reason: '把兩個模型搞混啦！「反覆去除雜訊」是擴散模型的特色，GAN 是一次前向運算就出圖，而且 GAN 比較容易發生模式崩潰。' },
+          { key: 'B', text: 'GAN通常以生成器(Generator)一次前向運算產生影像，推論較快，但對抗式訓練可能不穩定並出現模式崩潰(Mode Collapse)', reason: '完全正確！GAN 推論一次搞定所以很快，但訓練時生成器與鑑別器互相對抗容易失衡，可能只會產出單調重複的畫面（模式崩潰）！' },
+          { key: 'C', text: '擴散模型通常以生成器一次完成影像，並由鑑別器判斷結果，因此推論速度較快且多樣性高', reason: '寫反了！一次出圖＋鑑別器是 GAN，擴散模型需要反覆多步去噪，所以推論速度通常比 GAN 慢喔。' },
+          { key: 'D', text: '擴散模型透過反覆去除雜訊產生影像，而其訓練必須依賴生成器與鑑別器的動態對抗', reason: '前半句對了，後半句錯囉！擴散模型是學習預測並去除雜訊，不需要生成器與鑑別器互相對抗，所以訓練比 GAN 穩定很多！' }
+        ]
+      },
+      {
+        id: 37,
+        category: 'genai_llm',
+        tag: '模型崩潰 Model Collapse',
+        question: '某內容平台定期將生成式AI產生的文章加入下一輪訓練資料，未篩選合成內容導致真實資料佔比逐步降低。經過多輪重新訓練後，最可能出現下列何種情形？',
+        answer: 'A',
+        analogy: '就像拿一張照片「影印再影印、印了十次」，最後細節全都糊掉、只剩下最普通的輪廓！AI 一直吃自己吐出來的文章當課本（模型崩潰），稀奇有趣的小細節會漸漸消失，寫出來的文章會越來越單調、越來越千篇一律！',
+        options: [
+          { key: 'A', text: '模型逐漸偏向常見或均值內容，較少見的特徵與輸出多樣性降低', reason: '答對啦！這就是著名的「模型崩潰（Model Collapse）」現象：反覆用 AI 合成資料訓練，長尾稀少特徵會慢慢流失，輸出越來越平庸單調！' },
+          { key: 'B', text: '模型逐漸縮短回應內容，每次生成所需時間持續下降', reason: '吃合成資料不會讓模型自動學會精簡字數或變快，只是品質與多樣性會越來越退化。' },
+          { key: 'C', text: '模型逐漸減少資料需求，使後續訓練所需樣本數降低', reason: '錯囉！垃圾進、垃圾出，拿品質退化的合成資料重練，不會讓模型變聰明或省資料。' },
+          { key: 'D', text: '模型逐漸強化創新能力，使產生內容與原始資料差異擴大', reason: '剛好相反！缺乏真實世界的新鮮養分，AI 只會在自己原本最常說的話裡打轉，創意和多樣性會越來越少！' }
+        ]
+      },
+      {
+        id: 38,
+        category: 'genai_llm',
+        tag: '上下文腐化 Context Rot',
+        question: '某行銷公司在同一段大型語言模型對話中反覆修改活動企劃，多次更換目標客群、主題與限制。隨著舊版及新版要求持續累積，模型開始混用不同版本設定且遵循最新要求的能力下降。此情形最適合以何種概念說明？',
+        answer: 'C',
+        analogy: '就像你在同一張白板上寫了 10 次修改版，舊的字都沒擦乾淨，上面寫「不要藍色」、下面寫「全部改藍色」，結果 AI 看得眼花撩亂，新舊規定混在一起亂做一通！這就是對話變質的「上下文腐化」！',
+        options: [
+          { key: 'A', text: '知識截止(Knowledge Cutoff)，模型缺少訓練完成後的新資訊', reason: '知識截止是指模型沒學過「今年剛發生的新聞」，但題目是同一場對話裡自己改來改去造成混亂，不是缺最新新聞喔。' },
+          { key: 'B', text: '模型崩潰(Model Collapse)，模型反覆使用合成資料進行訓練', reason: '模型崩潰是「重新訓練」多輪吃合成資料造成的，這裡只是在「同一段聊天對話」裡反覆修改，沒有重新訓練模型！' },
+          { key: 'C', text: '上下文腐化(Context Rot)，累積的過時或衝突資訊干擾當前任務', reason: '完全正確！聊天視窗裡堆了太多過時、互相打架的舊指令，讓模型的注意力被干擾、越聊越笨，正是「上下文腐化（Context Rot）」！（小撇步：適時開新對話就解決囉！）' },
+          { key: 'D', text: '災難性遺忘(Catastrophic Forgetting)，模型學習新任務後失去舊知識', reason: '災難性遺忘是指模型「微調訓練新任務」時把以前背過的舊能力忘光了，跟聊天室裡對話太長混亂是兩回事喔。' }
+        ]
+      },
+      {
+        id: 39,
+        category: 'genai_llm',
+        tag: '引用幻覺 Citation Hallucination',
+        question: '某醫療研究機構使用生成式AI整理文獻摘要，系統列出作者、篇名、期刊名稱及DOI，但查詢資料庫均找不到該文獻且DOI無對應資料，格式看似完整。此情形最符合下列何種問題？',
+        answer: 'B',
+        analogy: '就像同學寫報告時，自己憑空編了一本超像真的書：《王大明博士著，超神奇恐龍研究，2024年，編號12345》，格式寫得一板一眼，結果去圖書館一查根本沒這本書！這就是「引用幻覺」！',
+        options: [
+          { key: 'A', text: '引用支持不足，來源存在但內容無法充分支持回答中的主張', reason: '注意看喔！引用支持不足的前提是「這篇來源真的存在」，但題目說「根本找不到該篇文獻」，所以不是這個！' },
+          { key: 'B', text: '引用幻覺，模型產生形式完整但實際不存在或無法驗證的文獻來源', reason: '完全正確！AI 很會模仿論文引用的漂亮格式，但裡面的作者、篇名和 DOI 全是它瞎編出來的，這就是標準的「引用幻覺」！' },
+          { key: 'C', text: '引用涵蓋不足，部分需要佐證的回答內容未提供任何參考來源', reason: '這是指「該附參考資料的地方漏寫了」，但題目裡的 AI 其實有附參考資料，只是附的是假的！' },
+          { key: 'D', text: '文字流暢度不足，回答中的語句結構不自然且不易理解', reason: 'AI 寫得其實很流暢、格式看起來超完整，問題出在「來源造假」，不是文筆不好喔。' }
+        ]
+      },
+      {
+        id: 40,
+        category: 'genai_llm',
+        tag: '變分自動編碼器 VAE',
+        question: '某設計公司希望建置AI影像生成系統，先將既有產品影像轉換為較精簡的特徵表示，學習這些特徵的機率分布，再從中取樣以生成新的產品設計。下列何種AI模型最符合此需求？',
+        answer: 'D',
+        analogy: 'VAE 就像把很多椅子照片「壓縮成一張『椅子特徵配方機率表』」（編碼器），記下椅腳長短、靠背形狀的分布範圍，再從配方表裡隨機抽一組新數字「還原畫出一張全新設計的椅子」（解碼器）！',
+        options: [
+          { key: 'A', text: '卷積神經網路(CNN)', reason: 'CNN 主要是辨識照片裡有貓還是狗的「看圖高手」，並不是透過學潛在機率分布取樣來生成新圖的架構喔。' },
+          { key: 'B', text: '生成對抗網路(GAN)', reason: 'GAN 是靠「畫家跟評審對抗」來練出假亂真的圖，沒有先把原圖壓縮成精簡特徵機率分布的編碼步驟。' },
+          { key: 'C', text: '擴散模型(Diffusion Model)', reason: '擴散模型是靠「把圖片加滿雜訊，再一步步學怎麼把雜訊擦乾淨」來生圖，跟題目描述的機制不同。' },
+          { key: 'D', text: '變分自動編碼器(VAE)', reason: '完全正確！「壓縮成精簡潛在特徵 → 學習特徵的機率分布 → 從分布中取樣解碼生成新影像」，正是 VAE（Variational Autoencoder）的招牌流程！' }
+        ]
+      },
+      {
+        id: 41,
+        category: 'genai_llm',
+        tag: 'RAG 與隨機性（溫度）',
+        question: '金融機構以檢索增強生成(RAG)建置內部法規查詢系統。將生成內容的隨機性調低後，回答較一致但偶爾仍引用文件中不存在的條文。最主要的原因為何？',
+        answer: 'C',
+        analogy: '調低隨機性（溫度）就像叫 AI「不要亂發揮，每次都選你覺得『最順口、機率最高』的那個字」。但如果 AI 腦袋裡覺得「第 88 條」聽起來最順口，就算參考文件裡沒寫第 88 條，它還是會一臉認真地照念出來（幻覺）！',
+        options: [
+          { key: 'A', text: '降低隨機性會讓模型優先產生較短的回答，因此部分條文可能被省略或改寫', reason: '調低溫度（隨機性）控制的是「選字有多保守」，並不會強迫模型縮短回答長度喔。' },
+          { key: 'B', text: '降低隨機性會使模型在檢索階段只抓取排序最前面的單一文件，導致其他條文被忽略', reason: '隨機性（Temperature）是在「最後生成文字階段」調的，完全不會影響前面「檢索資料庫抓幾篇文件（Top-K）」的設定！' },
+          { key: 'C', text: '降低隨機性只會讓模型偏向選擇預測機率較高的詞元，不能保證內容與來源文件一致', reason: '一針見血！低溫度只代表「每次都選機率最高的字（所以回答較一致）」，但機率高不等於「完全忠於文件」，所以還是可能發生幻覺！' },
+          { key: 'D', text: '降低隨機性會讓模型沿用首次產生的回答，因此其中的錯誤可能持續出現', reason: '模型不會偷偷把第一次的答案存起來直接複製貼上，而是每次都重新算機率，只是每次算出來最高機率的字剛好差不多而已。' }
+        ]
+      },
+      {
+        id: 42,
+        category: 'ml_eval',
+        tag: '時間序列資料切分',
+        question: '某連鎖餐飲公司利用過去兩年每日銷售、促銷、天氣及節日資料建立模型，預測未來一週各門市商品需求。欲評估其預測未來資料的能力，下列資料切分方式何者最適當？',
+        answer: 'C',
+        analogy: '預測未來就像「看昨天的天氣猜明天會不會下雨」！你只能用「過去的日期」來練習，用「後來的日期」來考試。如果把兩年日期亂打散，就會變成「用明天的資料偷猜今天的銷量」（穿越時空作弊＝資料洩漏），考試就不準啦！',
+        options: [
+          { key: 'A', text: '將兩年資料隨機打散後分成訓練集與測試集，使各季節資料平均分布於兩組', reason: '時間序列絕對不能隨機打散！打散後模型會偷看到「星期三」的銷量去猜「星期二」，這叫未來資料洩漏，考出來的分數是假的！' },
+          { key: 'B', text: '先以全部資料訓練模型，再抽取部分日期資料計算預測誤差作為測試結果', reason: '拿「已經寫過背過」的題目當期末考卷，分數一定虛高，根本測不出面對未來的真實實力！' },
+          { key: 'C', text: '以某一日期為界，使用該日期以前資料訓練，再以之後資料評估模型表現', reason: '完全正確！乖乖照時間順序切一刀：「過去訓練、未來測試」，才能真實模擬上線後預測未來一週的能力！' },
+          { key: 'D', text: '依不同門市分為訓練集與測試集，使部分門市訓練、其餘門市進行評估', reason: '這是測「能不能預測沒看過的新門市」，但題目是想測「同一批門市預測『未來一週』的能力」，應該要按時間切才對！' }
+        ]
+      },
+      {
+        id: 43,
+        category: 'genai_llm',
+        tag: 'Transformer 自注意力複雜度',
+        question: '某企業法務部門使用標準 Transformer 架構的大型語言模型摘要合約。長篇合約比短篇合約需要更多處理時間與運算資源，主要原因為何？',
+        answer: 'B',
+        analogy: 'Transformer 的「自注意力機制」就像班上每個人都要跟「全班其他每個人」互相握手打招呼！10 個人握手只要握 100 次，但如果是 100 個人的長篇大合約，大家兩兩握手次數就會暴增成 10,000 次（平方成長），當然算得超慢超累！',
+        options: [
+          { key: 'A', text: '輸入愈長，模型的參數數量會自動增加，因此需要更多運算', reason: '錯囉！模型訓練好之後，它的「參數數量」（大腦重量）就是固定的，不會因為你貼的文章變長就自己長出新參數！' },
+          { key: 'B', text: '輸入愈長，自注意力機制需計算的Token間關聯數量會大幅增加', reason: '完全正確！標準 Transformer 的自注意力要計算每一個 Token 與其他所有 Token 的關聯，運算量隨長度呈平方（O(n²)）暴增！' },
+          { key: 'C', text: '輸入愈長，模型需從訓練資料中搜尋更多相關內容，因此處理時間增加', reason: '模型推論時並不會回去翻原本的訓練資料夾搜尋，所有知識都已經融在固定的權重參數裡了。' },
+          { key: 'D', text: '輸入愈長，模型會同步增加摘要篇幅，使輸出Token數量增加', reason: '摘要的長度可以由使用者指定（例如「請用 100 字摘要」），不會因為合約變長就強迫變長；真正變慢的主因是輸入變長讓自注意力計算量暴增！' }
+        ]
+      },
+      {
+        id: 44,
+        category: 'genai_llm',
+        tag: '大小語言模型混合配置',
+        question: '某製造工廠規劃生成式AI維修助理。現場設備算力有限、網路偶斷且一般查詢須快速回應；少數複雜故障需大量維修紀錄與工程知識，超出現場設備容量。何種模型配置最符合大小語言模型特性？',
+        answer: 'B',
+        analogy: '這就像去保健室看病！平常擦傷、量體溫這種簡單小問題，校護阿姨（本地小型模型）在現場不用連網就能秒速處理；真的遇到罕見怪病，再送去大醫院找權威名醫（雲端大型模型）仔細會診，又快又省又專業！',
+        options: [
+          { key: 'A', text: '所有任務皆交由雲端大型語言模型處理', reason: '題目說「網路偶有中斷」且一般查詢要「快速回應」！全靠雲端的話，一斷網工廠就停擺，而且殺雞用牛刀又慢又貴。' },
+          { key: 'B', text: '一般查詢由本地小型語言模型處理，複雜故障再交由大型語言模型分析', reason: '完美黃金搭配！本地小模型（SLM）輕巧、反應快、斷網也能用；複雜疑難雜症再交給見多識廣的大型模型（LLM）處理！' },
+          { key: 'C', text: '所有任務皆由本地小型語言模型處理，並透過提示設計提升一般查詢表現', reason: '題目已經說複雜故障「所需知識範圍超出現場設備可承載容量」，硬逼小模型處理，提示詞寫再好也變不出它裝不下的知識喔！' },
+          { key: 'D', text: '將大型語言模型部署於現場設備，並透過縮短輸出降低運算需求', reason: '現場設備「算力有限」，龐大的大型語言模型根本裝不進去也跑不動，縮短輸出字數也沒辦法解決硬體不夠力的問題！' }
+        ]
+      },
+      {
+        id: 45,
+        category: 'genai_llm',
+        tag: '參數高效微調 PEFT / LoRA',
+        question: '醫療機構希望讓同一個開源大型語言模型，分別依照放射科與藥劑部要求產生不同格式文件摘要。各部門有少量範例，訓練資源有限，希望共用同一套基礎模型且避免每次推理在提示詞塞入大量範例。哪種作法最適當？',
+        answer: 'D',
+        analogy: '就像共用同一台任天堂 Switch 主機（基礎模型），放射科插上「放射科專用小卡匣」、藥劑部插上「藥劑部專用小卡匣」（少量專屬調整參數，例如 LoRA）！不用買兩台昂貴主機，也不必每次玩遊戲都重新打一大堆設定！',
+        options: [
+          { key: 'A', text: '為兩部門各建立一套完整模型，全面調整後再壓縮', reason: '題目說「訓練資源有限」且希望「共用同一套基礎模型」，重練兩套完整大模型太燒錢、太佔空間了！' },
+          { key: 'B', text: '兩部門共用基礎模型及同一組少量調整內容，混合訓練不區分部門', reason: '把放射科跟藥劑部的不同格式混在一起練還不區分，模型會搞混到底該輸出哪一科的格式啦！' },
+          { key: 'C', text: '產生摘要時將所有範例放入提示詞，維持基礎模型不變', reason: '直接違反題目要求喔！題目明確寫著「避免每次推理都需在提示詞中提供大量部門範例」。' },
+          { key: 'D', text: '兩個部門共用原有基礎模型，僅利用各自範例訓練並保存少量部門專屬調整內容', reason: '完全正確！這就是「參數高效微調（如 LoRA）」的精神：大家共用同一個基礎大模型，各自只要存一個小小的專屬調整檔（Adapter），省資源又能精準切換風格！' }
+        ]
+      },
+      {
+        id: 46,
+        category: 'genai_llm',
+        tag: '上下文學習 In-Context Learning',
+        question: '某電商使用大型語言模型將顧客留言分為退貨、物流及付款問題。未另外建立模型，而是在每次輸入新留言時提供數個已標示範例；更換範例後分類結果也可能隨之改變。最符合下列何種概念？',
+        answer: 'B',
+        analogy: '就像考國語造句時，你完全沒去補習班重練大腦（不更新參數），只是老師在考卷上方先給你看了 3 個例句，你「現學現賣」照著樣子寫完這題！如果換成別的例句，你的寫法也會跟著變，這就是「上下文學習」！',
+        options: [
+          { key: 'A', text: '全參數微調(Full-Parameter Fine-Tuning)，更新模型全部參數', reason: '錯囉！題目說只是在「每次輸入時給範例」，完全沒有重新訓練去改動模型大腦裡的參數。' },
+          { key: 'B', text: '上下文學習(In-Context Learning)，模型依當次輸入的範例完成任務而不更新參數', reason: '完全正確！直接在提示詞裡塞幾個範例（Few-shot Prompting），讓模型當場看範例學會分類、不改變原本參數，正是「上下文學習」！' },
+          { key: 'C', text: '持續預訓練(Continued Pre-training)，使用領域資料延續模型原有的預訓練程序', reason: '持續預訓練是拿海量文章重新訓練模型參數，跟當次聊天塞幾個範例差得遠囉！' },
+          { key: 'D', text: '低秩適應(LoRA)，凍結原始權重並訓練少量新增低秩參數', reason: 'LoRA 還是需要「訓練並產生新參數檔」，而題目裡完全沒有進行任何訓練步驟喔！' }
+        ]
+      },
+      {
+        id: 47,
+        category: 'genai_llm',
+        tag: '生成式 AI vs 鑑別式 AI',
+        question: '某企業建置社群內容發布系統，由生成式AI產生貼文草稿，再由鑑別式AI於發布前審核。鑑別式AI主要負責下列何項工作？',
+        answer: 'D',
+        analogy: '生成式 AI 就像「小作家」，負責從無到有寫出文章；鑑別式 AI 就像「風紀股長」，不負責寫文章或改寫作文，只負責檢查這篇文章「合不合格、有沒有違規、屬於哪種風險」然後蓋章分類！',
+        options: [
+          { key: 'A', text: '根據貼文內容，從資料庫中檢索可供審核參考的歷史案例', reason: '去資料庫找相似舊案例叫做「檢索系統（Retrieval / 搜尋引擎）」，不是鑑別式 AI 的核心分類判別工作。' },
+          { key: 'B', text: '將貼文中可能違規的語句自動改寫，產出符合規範的替代內容', reason: '「自動改寫、產出新文字」這是「生成式 AI」的拿手絕活，不是鑑別式 AI 喔！' },
+          { key: 'C', text: '依據違規判定結果，自動生成詳細的違規原因說明', reason: '看到「自動生成詳細說明文字」就知道這又是「生成式 AI」的工作啦！' },
+          { key: 'D', text: '判斷貼文是否違反審核規範，並標示其所屬的風險類別', reason: '答對啦！鑑別式 AI（Discriminative AI）的專長就是「做判斷、貼分類標籤」，像是判定安全／違規與風險等級！' }
+        ]
+      },
+      {
+        id: 48,
+        category: 'genai_llm',
+        tag: 'AI 代理 AI Agent',
+        question: '某物流公司導入AI代理(AI Agent)處理配送異常。接獲「處理延遲訂單」目標後，可存取訂單、物流及通知系統並完成後續處理。何項最能呈現AI代理的主要特性？',
+        answer: 'C',
+        analogy: '普通聊天機器人只會動口給建議；「AI 代理（AI Agent）」就像超能幹的「小管家」，你只要給他一個目標「幫我辦生日派對」，他會自己拆解步驟（訂蛋糕→叫外送→傳訊息約同學）、自己去操作各種工具，如果發現蛋糕店沒開還會自動改訂另一家！',
+        options: [
+          { key: 'A', text: '從知識庫檢索配送規範，再依相關內容產生文字回答', reason: '這只是「檢索增強生成（RAG）問答機器人」，只會查資料回話，不會自己動手去幫你處理訂單喔！' },
+          { key: 'B', text: '依預先設定的固定順序執行流程，不因執行結果改變步驟', reason: '死板板照固定劇本跑、不會隨機應變的是「傳統自動化腳本（RPA）」，不是聰明自主的 AI Agent！' },
+          { key: 'C', text: '分解處理目標、呼叫所需工具，並依執行結果調整後續行動', reason: '滿分答對！AI 代理的三大超能力就是：自主規劃拆解任務、呼叫外部工具（API/系統）、並且能看結果動態調整下一步！' },
+          { key: 'D', text: '將訂單分成不同異常類別，再交由服務人員決定處理方式', reason: '這只是普通的「分類模型」，只幫忙分類就甩手給人類，沒有自主完成後續處理的代理能力。' }
+        ]
+      },
+      {
+        id: 49,
+        category: 'ml_eval',
+        tag: '多任務風險與分層評估',
+        question: '某客服模型更新後，整體回答正確率由86%提升至90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大。判斷新版模型是否適合上線，下列作法何者最適當？',
+        answer: 'C',
+        analogy: '想像你段考總平均從 86 進步到 90 分，聽起來很棒！但如果細看發現「體育和美術 100 分」，可是最重要的「數學只考 30 分」，那就不能只看總平均！客服模型也一樣，回答錯「退款帳務」超嚴重，一定要把各科成績跟重大錯誤分開檢查，再配合實際用量做決定！',
+        options: [
+          { key: 'A', text: '以整體正確率提高作為主要依據，確認新版模型達到原定門檻即可上線', reason: '太危險啦！可能是一般閒聊答得超好把平均拉高，但最重要的「退款帳務」反而變爛了，直接上線會出大包！' },
+          { key: 'B', text: '增加一般商品詢問的測試數量，以提高整體評估結果的統計穩定程度', reason: '一直加考簡單的「一般商品詢問」，只會把重要但數量少的「退款帳務錯誤」掩蓋得更徹底喔！' },
+          { key: 'C', text: '分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果', reason: '完全正確！把高風險的退款、帳務與一般詢問「分開切片檢視」，盯緊嚴重錯誤並考量真實使用情境，才是專業的把關方式！' },
+          { key: 'D', text: '將所有任務的測試資料調整為相同數量，再以平均正確率決定是否上線', reason: '硬把各任務調成一樣多再取單一平均，依然會把不同任務的「風險高低差異」混在一起，還是看不出高風險任務有沒有致命錯誤！' }
+        ]
+      },
+      {
+        id: 50,
+        category: 'ml_eval',
+        tag: '高風險漏判與人工複核策略',
+        question: '某食品工廠使用影像分類模型檢查產品封口，封口異常誤判為正常的後果遠比正常誤判為異常嚴重。每日人工僅能複核部分產品，安排人工複核案件時何者最適當？',
+        answer: 'D',
+        analogy: '檢查餅乾包裝有沒有漏氣，如果把「壞掉的餅乾」當成「好的」賣給小朋友吃，會吃壞肚子（後果超嚴重）！既然人手有限，我們當然要優先檢查那些「AI 心裡毛毛的、不太確定，而且可能會不小心放走壞餅乾」的邊界案件，把好鋼用在刀口上！',
+        options: [
+          { key: 'A', text: '優先複核模型判定最明確的異常案例，確認典型案例判斷能力', reason: 'AI 都已經 99.9% 確定那是壞掉的了，直接攔下來就好！把寶貴人力花在檢查「超明顯的壞品」，反而放走了可能漏網的危險品！' },
+          { key: 'B', text: '從正常與異常判定結果中各抽取相同數量進行檢查', reason: '正常品裡絕大部分都超明顯正常，平均亂抽會浪費大量人力在安全無虞的產品上，漏掉真正危險的邊界品！' },
+          { key: 'C', text: '依每日產品進入產線的時間順序選取案件', reason: '照排隊順序抽查完全沒利用到 AI 給的「信心分數」，萬一危險品排在隊伍後面就全部漏掉了！' },
+          { key: 'D', text: '優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件', reason: '太棒了完全正確！把有限的人工複核精力，優先集中在「模型沒把握、且最怕發生嚴重漏判（偽陰性）」的邊界案例上，安全把關最有效率！' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態管理（一題一頁繪本翻頁式 + localStorage 自動存檔）
+    // =========================================================================
+    const STORAGE_KEY = 'ai_planner_115_cute_guide_v2';
+    let state = {
+      mode: 'study',        // 'study' | 'quiz'
+      category: 'all',      // 章節篩選
+      search: '',           // 關鍵字搜尋
+      currentIndex: 0,      // 目前在「篩選後清單」中的索引
+      readIds: new Set(),   // 教材模式標記已讀
+      quizAnswers: {},      // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      menuOpen: false
+    };
+
+    // 載入儲存的進度
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ai_planner_115_cute_guide_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.readIds)) state.readIds = new Set(parsed.readIds);
+          if (parsed.quizAnswers && typeof parsed.quizAnswers === 'object') state.quizAnswers = parsed.quizAnswers;
+          if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTIONS.length) {
+            state.currentIndex = parsed.currentIndex;
+          }
+        }
+      } catch (e) {
+        console.warn('讀取進度失敗，將使用預設狀態', e);
+      }
+    }
+
+    // 儲存進度
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          readIds: Array.from(state.readIds),
+          quizAnswers: state.quizAnswers,
+          currentIndex: state.currentIndex
+        }));
+      } catch (e) {
+        console.warn('儲存進度失敗', e);
+      }
+    }
+
+    // 計算已掌握題目數（答對或標記已學會皆獲得星星）
+    function getMasteredIds() {
+      const mastered = new Set(state.readIds);
+      QUESTIONS.forEach(q => {
+        if (state.quizAnswers[q.id] === q.answer) {
+          mastered.add(q.id);
+        }
+      });
+      return mastered;
+    }
+
+    // 取得目前篩選後的題目清單
+    function getFilteredQuestions() {
+      const kw = state.search.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        const matchCat = state.category === 'all' || q.category === state.category;
+        if (!matchCat) return false;
+        if (!kw) return true;
+        const inId = String(q.id) === kw || `第${q.id}題`.includes(kw);
+        const inText = q.question.toLowerCase().includes(kw) ||
+                       q.tag.toLowerCase().includes(kw) ||
+                       q.analogy.toLowerCase().includes(kw) ||
+                       q.options.some(o => o.text.toLowerCase().includes(kw) || o.reason.toLowerCase().includes(kw));
+        return inId || inText;
+      });
+    }
+
+    // 取得波波迷你加油小語
+    function getMascotMiniSpeech(starCount, qId) {
+      if (starCount >= 50) return '🏆 哇！你收集滿 50 顆星星啦，超級 AI 小達人就是你！';
+      const cheers = [
+        '波波陪你讀這題，看完比喻一定秒懂喔！✨',
+        '慢慢讀不用急，學會一題就離 AI 小博士更近一步！🚀',
+        '這題的故事超有趣，記得看看錯誤選項為什麼錯喔！💡',
+        '你超棒的！用鍵盤左右鍵 ⬅️ ➡️ 也可以快速翻頁喔！📖',
+        '每學會一題就點一下「已學會」收集星星吧！⭐'
+      ];
+      return cheers[(qId - 1) % cheers.length];
+    }
+
+    // 迷你可愛小機器人波波 SVG
+    const MINI_ROBOT_SVG = `
+      <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AI小助教波波">
+        <line x1="50" y1="12" x2="50" y2="24" stroke="#4A3B32" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="50" cy="10" r="7" fill="#FF8FA3" stroke="#4A3B32" stroke-width="3.5"/>
+        <rect x="10" y="42" width="10" height="20" rx="5" fill="#FFF3B0" stroke="#4A3B32" stroke-width="3.5"/>
+        <rect x="80" y="42" width="10" height="20" rx="5" fill="#FFF3B0" stroke="#4A3B32" stroke-width="3.5"/>
+        <rect x="18" y="24" width="64" height="54" rx="22" fill="#FFFFFF" stroke="#4A3B32" stroke-width="4.5"/>
+        <rect x="26" y="34" width="48" height="34" rx="14" fill="#D8F3DC" stroke="#52B788" stroke-width="3"/>
+        <circle cx="40" cy="48" r="5.5" fill="#4A3B32"/>
+        <circle cx="38.5" cy="46.5" r="2" fill="#FFFFFF"/>
+        <circle cx="60" cy="48" r="5.5" fill="#4A3B32"/>
+        <circle cx="58.5" cy="46.5" r="2" fill="#FFFFFF"/>
+        <ellipse cx="32" cy="57" rx="4.5" ry="2.5" fill="#FF8FA3" opacity="0.85"/>
+        <ellipse cx="68" cy="57" rx="4.5" ry="2.5" fill="#FF8FA3" opacity="0.85"/>
+        <path d="M44 57 Q50 63 56 57" stroke="#4A3B32" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    `;
+
+    // =========================================================================
+    // 初始化與事件綁定
+    // =========================================================================
+    function init() {
+      loadProgress();
+      updateModeButtons();
+      renderAll();
+
+      // 鍵盤左右方向鍵快速翻頁 & Esc 關閉彈窗
+      window.addEventListener('keydown', (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+        if (activeTag === 'input' || activeTag === 'textarea') return;
+
+        if (e.key === 'Escape') {
+          closeMenuModal();
+          closeResetModal();
+          return;
+        }
+        if (state.menuOpen) return;
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevQuestion();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+    }
+
+    function renderAll() {
+      renderActiveFilterBar();
+      renderCurrentQuestion();
+      renderModalContent();
+    }
+
+    // 渲染篩選狀態提示條
+    function renderActiveFilterBar() {
+      const bar = document.getElementById('activeFilterBar');
+      const textEl = document.getElementById('activeFilterText');
+      const list = getFilteredQuestions();
+      const hasCat = state.category !== 'all';
+      const hasKw = state.search.trim().length > 0;
+
+      if (!hasCat && !hasKw) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      const parts = [];
+      if (hasCat) {
+        const catObj = CATEGORIES.find(c => c.id === state.category);
+        if (catObj) parts.push(catObj.label);
+      }
+      if (hasKw) {
+        parts.push(`關鍵字「${state.search.trim()}」`);
+      }
+
+      textEl.textContent = `目前篩選：${parts.join(' ＋ ')}（共 ${list.length} 題）`;
+      bar.classList.remove('hidden');
+    }
+
+    // 渲染「一題一頁」核心卡片
+    function renderCurrentQuestion() {
+      const list = getFilteredQuestions();
+      const stage = document.getElementById('singleQuestionStage');
+      const emptyState = document.getElementById('emptyState');
+
+      if (list.length === 0) {
+        stage.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      // 確保 currentIndex 在合法範圍內
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const q = list[state.currentIndex];
+      const totalInList = list.length;
+      const isFiltered = totalInList !== QUESTIONS.length;
+      const catInfo = CATEGORIES.find(c => c.id === q.category) || CATEGORIES[0];
+
+      const isStudy = state.mode === 'study';
+      const userAns = state.quizAnswers[q.id];
+      const hasAnsweredQuiz = Boolean(userAns);
+      const isCorrectQuiz = userAns === q.answer;
+      const isRead = state.readIds.has(q.id);
+      const mastered = getMasteredIds();
+      const starCount = mastered.size;
+      const starPct = Math.round((starCount / QUESTIONS.length) * 100);
+      const isMastered = mastered.has(q.id);
+
+      const hasPrev = state.currentIndex > 0;
+      const hasNext = state.currentIndex < totalInList - 1;
+
+      const correctOpt = q.options.find(o => o.key === q.answer);
+      const wrongOpts = q.options.filter(o => o.key !== q.answer);
+
+      // 選項列表 HTML
+      const optionsHtml = q.options.map(opt => {
+        const isAns = opt.key === q.answer;
+        let boxStyle = 'bg-cream border-gray-200 text-cocoa';
+        let badgeStyle = 'bg-white border-gray-300 text-cocoa';
+        let rightIcon = '';
+
+        if (isStudy) {
+          if (isAns) {
+            boxStyle = 'bg-mintLight/75 border-mint text-cocoa shadow-sm';
+            badgeStyle = 'bg-mint border-mint text-white';
+            rightIcon = '<span class="ml-auto bg-white/90 text-mint border border-mint px-2.5 py-0.5 rounded-full font-cute font-black text-xs sm:text-sm flex-shrink-0">💚 正確答案</span>';
+          } else {
+            boxStyle = 'bg-cream/65 border-gray-200/90 text-cocoaLight';
+            badgeStyle = 'bg-white border-gray-300 text-cocoaLight';
+          }
+        } else {
+          if (!hasAnsweredQuiz) {
+            boxStyle = 'bg-white border-sky hover:bg-sky/20 hover:border-skyDark text-cocoa shadow-[0_4px_0_#BDE0FE] cursor-pointer';
+            badgeStyle = 'bg-sky/40 border-skyDark text-cocoa';
+          } else {
+            if (isAns) {
+              boxStyle = 'bg-mintLight border-mint text-cocoa';
+              badgeStyle = 'bg-mint border-mint text-white';
+              rightIcon = '<span class="ml-auto bg-white text-mint border border-mint px-2.5 py-0.5 rounded-full font-cute font-black text-xs sm:text-sm flex-shrink-0">✅ 正解</span>';
+            } else if (userAns === opt.key) {
+              boxStyle = 'bg-strawberryLight border-strawberry text-cocoa';
+              badgeStyle = 'bg-strawberry border-strawberry text-white';
+              rightIcon = '<span class="ml-auto bg-white text-strawberry border border-strawberry px-2.5 py-0.5 rounded-full font-cute font-black text-xs sm:text-sm flex-shrink-0">❌ 你選了這個</span>';
+            } else {
+              boxStyle = 'bg-gray-50 border-gray-200 text-cocoaLight opacity-75';
+              badgeStyle = 'bg-white border-gray-300 text-cocoaLight';
+            }
+          }
+        }
+
+        const clickAction = (!isStudy && !hasAnsweredQuiz)
+          ? `onclick="selectQuizOption(${q.id}, '${opt.key}', event)"`
+          : '';
+
+        return `
+          <div ${clickAction}
+            class="btn-3d flex items-start sm:items-center gap-3.5 p-4 rounded-2xl border-2 transition-all ${boxStyle}">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border-2 flex items-center justify-center font-cute font-black text-sm sm:text-base flex-shrink-0 ${badgeStyle}">
+              ${opt.key}
+            </span>
+            <span class="text-[15px] sm:text-[17px] font-medium leading-[1.65] flex-1">${opt.text}</span>
+            ${rightIcon}
+          </div>
+        `;
+      }).join('');
+
+      // 測驗模式回饋橫幅
+      let quizBanner = '';
+      if (!isStudy && hasAnsweredQuiz) {
+        quizBanner = isCorrectQuiz
+          ? `<div class="animate-pop mt-5 bg-mintLight border-2 border-mint rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 font-cute font-black text-base text-cocoa">
+                <span class="text-2xl">🎉</span>
+                <span>太神啦！答對獲得星星 ⭐！來看看波波的秒懂小故事吧～</span>
+              </div>
+              <button onclick="retryQuizQuestion(${q.id})" class="btn-3d text-xs font-bold bg-white px-3.5 py-1.5 rounded-xl border-2 border-mint text-cocoa hover:bg-mint/10">🔄 再測一次</button>
+            </div>`
+          : `<div class="animate-pop mt-5 bg-strawberryLight border-2 border-strawberry rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 font-cute font-black text-base text-cocoa">
+                <span class="text-2xl">🧸</span>
+                <span>差一點點！正確答案是 (${q.answer}) 喔～快看看下面的原因吧！</span>
+              </div>
+              <button onclick="retryQuizQuestion(${q.id})" class="btn-3d text-xs font-bold bg-white px-3.5 py-1.5 rounded-xl border-2 border-strawberry text-cocoa hover:bg-strawberry/10">🔄 重新挑戰</button>
+            </div>`;
+      }
+
+      // 三大解析區塊（教材模式直接展開；測驗模式作答後展開）
+      const showExplanation = isStudy || hasAnsweredQuiz;
+      const explanationHtml = showExplanation ? `
+        <div class="mt-6 pt-6 border-t-2 border-dashed border-butterDark/60 space-y-4 animate-pop">
+          <!-- 1. 小學生秒懂比喻 -->
+          <div class="bg-butter/70 rounded-2xl p-4 sm:p-5 border-2 border-butterDark">
+            <div class="flex items-center gap-2 font-cute font-black text-base sm:text-lg text-cocoa mb-2">
+              <span class="text-xl">💡</span>
+              <span>小學生秒懂比喻</span>
+            </div>
+            <p class="text-[15px] sm:text-base text-cocoa leading-[1.8] font-medium">
+              ${q.analogy}
+            </p>
+          </div>
+
+          <!-- 2. 正確答案大解析 -->
+          <div class="bg-mintLight/75 rounded-2xl p-4 sm:p-5 border-2 border-mint">
+            <div class="flex items-center gap-2 font-cute font-black text-base sm:text-lg text-cocoa mb-2">
+              <span class="text-xl">✅</span>
+              <span>正確答案大解析：為什麼是 (${correctOpt.key})？</span>
+            </div>
+            <p class="text-[15px] sm:text-base text-cocoa leading-[1.8] font-medium">
+              ${correctOpt.reason}
+            </p>
+          </div>
+
+          <!-- 3. 錯誤選項大揭密 -->
+          <div class="bg-strawberryLight/60 rounded-2xl p-4 sm:p-5 border-2 border-strawberry/85">
+            <div class="flex items-center gap-2 font-cute font-black text-base sm:text-lg text-cocoa mb-3">
+              <span class="text-xl">❌</span>
+              <span>錯誤選項大揭密（其他三個為什麼不對？）</span>
+            </div>
+            <div class="space-y-3">
+              ${wrongOpts.map(w => `
+                <div class="bg-white/95 rounded-2xl p-3.5 border border-strawberry/40 flex items-start gap-3">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-strawberry text-white font-cute font-black text-xs sm:text-sm flex-shrink-0 mt-0.5">(${w.key})</span>
+                  <p class="text-sm sm:text-[15px] text-cocoa leading-[1.75]">${w.reason}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="mt-5 text-center py-4 px-4 rounded-2xl bg-sky/20 border-2 border-dashed border-skyDark/40 text-sm font-bold text-cocoaLight">
+          🎯 點選上方 A、B、C、D 任一選項作答，答完立刻揭曉小學生秒懂解析喔！
+        </div>
+      `;
+
+      // 組裝整張單題繪本卡片
+      stage.innerHTML = `
+        <article class="bg-white rounded-[2rem] border-4 border-lavender shadow-[0_8px_0_#E0C3FC] p-5 sm:p-8 animate-pop">
+          
+          <!-- 卡片頂部：題數進度、章節標籤、快速翻頁與已學會按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-cream">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-cute font-black text-sm sm:text-base bg-strawberry text-white px-4 py-1 rounded-full shadow-sm">
+                ${isFiltered ? `第 ${state.currentIndex + 1} 題 / 共 ${totalInList} 題（原第 ${q.id} 題）` : `第 ${q.id} 題 / 共 ${QUESTIONS.length} 題`}
+              </span>
+              <span class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full border-2 ${catInfo.color} text-cocoa">
+                ${catInfo.label}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream border border-gray-300 text-cocoaLight">
+                🏷️ ${q.tag}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              ${isStudy ? `
+                <button onclick="toggleRead(${q.id}, event)"
+                  class="btn-3d text-xs sm:text-sm font-cute font-black px-3.5 py-1.5 rounded-xl border-2 transition-all ${
+                    isRead || isMastered
+                      ? 'bg-mintLight border-mint text-cocoa shadow-[0_2px_0_#52B788]'
+                      : 'bg-white border-gray-300 text-cocoaLight hover:border-mint hover:text-cocoa'
+                  }">
+                  ${isRead || isMastered ? '⭐ 已學會' : '☆ 標記已學會'}
+                </button>
+              ` : `
+                <span class="text-xs font-black px-3 py-1.5 rounded-xl border-2 ${
+                  hasAnsweredQuiz
+                    ? (isCorrectQuiz ? 'bg-mintLight border-mint text-cocoa' : 'bg-strawberryLight border-strawberry text-cocoa')
+                    : 'bg-sky/30 border-sky text-cocoa'
+                }">
+                  ${hasAnsweredQuiz ? (isCorrectQuiz ? '⭐ 闖關成功' : '💪 再接再厲') : '🎮 作答中'}
+                </span>
+              `}
+              <!-- 上方迷你翻頁按鈕 -->
+              <button onclick="prevQuestion()" ${!hasPrev ? 'disabled' : ''}
+                class="btn-3d w-8 h-8 rounded-xl border-2 font-black text-xs flex items-center justify-center ${
+                  hasPrev ? 'bg-cream border-sky text-cocoa hover:bg-sky/30' : 'bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed'
+                }" title="上一題 (←)">◀</button>
+              <button onclick="nextQuestion()" ${!hasNext ? 'disabled' : ''}
+                class="btn-3d w-8 h-8 rounded-xl border-2 font-black text-xs flex items-center justify-center ${
+                  hasNext ? 'bg-cream border-sky text-cocoa hover:bg-sky/30' : 'bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed'
+                }" title="下一題 (→)">▶</button>
+            </div>
+          </div>
+
+          <!-- 迷你波波加油條 + 星星總進度 -->
+          <div class="my-4 bg-cream rounded-2xl px-3.5 py-2.5 border-2 border-butterDark/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="animate-float flex-shrink-0">${MINI_ROBOT_SVG}</div>
+              <p class="text-xs sm:text-sm font-bold text-cocoa leading-snug">
+                <span class="text-strawberry font-black">波波：</span>${getMascotMiniSpeech(starCount, q.id)}
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5 flex-shrink-0 sm:w-44">
+              <span class="text-xs font-cute font-black text-cocoa whitespace-nowrap">⭐ ${starCount}/50</span>
+              <div class="flex-1 h-2.5 bg-white rounded-full border border-mint/60 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-strawberry via-butterDark to-mint rounded-full transition-all duration-500" style="width: ${starPct}%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 題目本文（大字體、舒適行高 1.75、絕不被遮擋） -->
+          <h2 class="text-[18px] sm:text-[20px] font-bold text-cocoa leading-[1.75] mt-5 mb-6 tracking-wide">
+            ${q.question}
+          </h2>
+
+          <!-- 四個選項 -->
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+
+          <!-- 測驗結果回饋 -->
+          ${quizBanner}
+
+          <!-- 三大圖解解析區 -->
+          ${explanationHtml}
+
+          <!-- 底部大型繪本翻頁按鈕列 -->
+          <div class="mt-8 pt-5 border-t-2 border-dashed border-sky/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button onclick="prevQuestion()" ${!hasPrev ? 'disabled' : ''}
+              class="btn-3d w-full sm:w-auto px-6 py-3 rounded-2xl font-cute font-black text-base border-2 transition-all flex items-center justify-center gap-2 ${
+                hasPrev
+                  ? 'bg-sky/40 hover:bg-sky/65 border-skyDark text-cocoa shadow-[0_4px_0_#4895EF]'
+                  : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'
+              }">
+              <span>⬅️</span>
+              <span>上一題</span>
+            </button>
+
+            <div class="text-center">
+              <div class="font-cute font-black text-sm text-cocoa">
+                第 ${state.currentIndex + 1} / ${totalInList} 頁
+              </div>
+              <div class="hidden sm:block text-[11px] font-bold text-cocoaLight mt-0.5">
+                ⌨️ 支援鍵盤 ⬅️ ➡️ 快速翻頁
+              </div>
+            </div>
+
+            <button onclick="nextQuestion()" ${!hasNext ? 'disabled' : ''}
+              class="btn-3d w-full sm:w-auto px-6 py-3 rounded-2xl font-cute font-black text-base border-2 transition-all flex items-center justify-center gap-2 ${
+                hasNext
+                  ? 'bg-strawberry hover:bg-strawberry/90 border-strawberry text-white shadow-[0_4px_0_#D8647B]'
+                  : 'bg-mintLight border-mint text-cocoa cursor-not-allowed'
+              }">
+              <span>${hasNext ? '下一題' : '🏁 已經是最後一題囉'}</span>
+              ${hasNext ? '<span>➡️</span>' : ''}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // 渲染彈窗內的篩選與 1~50 傳送門
+    function renderModalContent() {
+      const list = getFilteredQuestions();
+      const currentQ = list[state.currentIndex];
+      const currentId = currentQ ? currentQ.id : -1;
+      const mastered = getMasteredIds();
+
+      // 更新符合題數
+      document.getElementById('modalMatchCount').textContent = `符合 ${list.length} 題`;
+
+      // 渲染章節分類按鈕
+      const catContainer = document.getElementById('modalCategoryFilters');
+      catContainer.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat.id;
+        const count = cat.id === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat.id).length;
+        return `
+          <button onclick="setCategory('${cat.id}')"
+            class="btn-3d px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${
+              active
+                ? 'bg-cocoa text-white border-cocoa shadow-[0_3px_0_#2b211b]'
+                : `${cat.color} text-cocoa hover:opacity-90`
+            }">
+            ${cat.label} <span class="opacity-75 text-[11px]">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      // 渲染 1~50 題號方格
+      const grid = document.getElementById('modalJumpGrid');
+      const filteredIdSet = new Set(list.map(q => q.id));
+
+      grid.innerHTML = QUESTIONS.map(q => {
+        const isMastered = mastered.has(q.id);
+        const userAns = state.quizAnswers[q.id];
+        const isWrong = userAns && userAns !== q.answer && !state.readIds.has(q.id);
+        const isCurrent = q.id === currentId;
+        const inFiltered = filteredIdSet.has(q.id);
+
+        let cls = 'bg-cream border-gray-200 text-cocoa hover:border-skyDark';
+        let icon = '';
+        if (isMastered) {
+          cls = 'bg-mintLight border-mint text-cocoa font-black';
+          icon = '⭐';
+        } else if (isWrong) {
+          cls = 'bg-strawberryLight border-strawberry text-cocoa font-black';
+          icon = '❓';
+        }
+
+        const ringCls = isCurrent ? 'ring-3 ring-strawberry ring-offset-1 scale-105' : '';
+        const dimCls = !inFiltered ? 'opacity-40' : '';
+
+        return `
+          <button onclick="jumpToQuestionById(${q.id})"
+            class="btn-3d py-1.5 px-1 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-0.5 transition-all ${cls} ${ringCls} ${dimCls}">
+            <span>${q.id}</span><span class="text-[10px]">${icon}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 互動操作函式
+    // =========================================================================
+    function setMode(newMode) {
+      state.mode = newMode;
+      updateModeButtons();
+      renderCurrentQuestion();
+      showToast(newMode === 'study' ? '📖 已切換至「教材詳解模式」' : '🎮 已切換至「闖關測驗模式」，點選答案拿星星！');
+    }
+
+    function updateModeButtons() {
+      const btnStudy = document.getElementById('btnModeStudy');
+      const btnQuiz = document.getElementById('btnModeQuiz');
+
+      if (state.mode === 'study') {
+        btnStudy.className = 'btn-3d px-2.5 sm:px-3 py-1 rounded-lg font-cute font-black text-xs sm:text-sm bg-strawberry text-white shadow-[0_2px_0_#D8647B]';
+        btnQuiz.className = 'btn-3d px-2.5 sm:px-3 py-1 rounded-lg font-cute font-bold text-xs sm:text-sm bg-transparent text-cocoaLight hover:bg-white';
+      } else {
+        btnQuiz.className = 'btn-3d px-2.5 sm:px-3 py-1 rounded-lg font-cute font-black text-xs sm:text-sm bg-mint text-white shadow-[0_2px_0_#3A8D66]';
+        btnStudy.className = 'btn-3d px-2.5 sm:px-3 py-1 rounded-lg font-cute font-bold text-xs sm:text-sm bg-transparent text-cocoaLight hover:bg-white';
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveProgress();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        saveProgress();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestionById(id) {
+      let list = getFilteredQuestions();
+      let targetIdx = list.findIndex(q => q.id === id);
+
+      // 若該題不在目前篩選中，自動清除篩選並跳至該題
+      if (targetIdx === -1) {
+        state.category = 'all';
+        state.search = '';
+        document.getElementById('modalSearchInput').value = '';
+        document.getElementById('modalClearSearchBtn').classList.add('hidden');
+        list = getFilteredQuestions();
+        targetIdx = list.findIndex(q => q.id === id);
+      }
+
+      if (targetIdx !== -1) {
+        state.currentIndex = targetIdx;
+        saveProgress();
+        renderAll();
+        closeMenuModal();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`🚀 已傳送到第 ${id} 題！`);
+      }
+    }
+
+    function setCategory(catId) {
+      state.category = catId;
+      state.currentIndex = 0;
+      saveProgress();
+      renderAll();
+    }
+
+    function handleSearchInput() {
+      const input = document.getElementById('modalSearchInput');
+      state.search = input.value;
+      const clearBtn = document.getElementById('modalClearSearchBtn');
+      if (state.search.trim()) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+      state.currentIndex = 0;
+      renderAll();
+    }
+
+    function clearSearch() {
+      document.getElementById('modalSearchInput').value = '';
+      state.search = '';
+      document.getElementById('modalClearSearchBtn').classList.add('hidden');
+      state.currentIndex = 0;
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.category = 'all';
+      state.search = '';
+      document.getElementById('modalSearchInput').value = '';
+      document.getElementById('modalClearSearchBtn').classList.add('hidden');
+      state.currentIndex = 0;
+      saveProgress();
+      renderAll();
+      showToast('🌈 已顯示全部 50 題！');
+    }
+
+    // 彈窗開關
+    function openMenuModal() {
+      state.menuOpen = true;
+      renderModalContent();
+      document.getElementById('menuModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenuModal() {
+      state.menuOpen = false;
+      document.getElementById('menuModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'menuModal') closeMenuModal();
+    }
+
+    // 標記已學會（教材模式）
+    function toggleRead(id, event) {
+      if (state.readIds.has(id)) {
+        state.readIds.delete(id);
+      } else {
+        state.readIds.add(id);
+        const x = event ? event.clientX : window.innerWidth / 2;
+        const y = event ? event.clientY : window.innerHeight / 2;
+        spawnConfetti(x, y);
+        showToast(`⭐ 第 ${id} 題已學會，獲得一顆星星！`);
+      }
+      saveProgress();
+      renderAll();
+    }
+
+    // 闖關測驗作答
+    function selectQuizOption(id, chosenKey, event) {
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      state.quizAnswers[id] = chosenKey;
+      saveProgress();
+
+      if (chosenKey === q.answer) {
+        const x = event ? event.clientX : window.innerWidth / 2;
+        const y = event ? event.clientY : window.innerHeight / 2;
+        spawnConfetti(x, y);
+        showToast(`🎉 第 ${id} 題答對啦！獲得星星 ⭐`);
+      } else {
+        showToast(`🧸 第 ${id} 題差一點點，快看下面的秒懂解析喔！`);
+      }
+      renderAll();
+    }
+
+    function retryQuizQuestion(id) {
+      delete state.quizAnswers[id];
+      saveProgress();
+      renderAll();
+    }
+
+    // 可愛星星慶祝特效
+    function spawnConfetti(x, y) {
+      const emojis = ['⭐', '🌟', '✨', '🎉', '🎈', '💖'];
+      for (let i = 0; i < 10; i++) {
+        const span = document.createElement('span');
+        span.className = 'confetti-piece';
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const offsetX = (Math.random() - 0.5) * 140;
+        const offsetY = (Math.random() - 0.5) * 40;
+        span.style.left = `${x + offsetX}px`;
+        span.style.top = `${y + offsetY}px`;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 950);
+      }
+    }
+
+    // Toast 提示
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2200);
+    }
+
+    // 重設進度彈窗控制
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+    function confirmReset() {
+      state.readIds.clear();
+      state.quizAnswers = {};
+      state.currentIndex = 0;
+      saveProgress();
+      closeResetModal();
+      closeMenuModal();
+      renderAll();
+      showToast('🧹 進度已重設，重新開始收集星星吧！');
+    }
+
+    // 啟動應用
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
